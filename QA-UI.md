@@ -30,6 +30,14 @@ S’ils rendent un audit sans captures des deux formats, relancer.
 - **Pile polaroid** : la carte du dessus glisse **dans** le tas en un seul arc (`is-deal`), passe derrière à mi-course, opacity toujours `1`. Pas de double hop (côté puis bas), pas de saut de `z-index` à l’arrivée. Pas de carte coupée par `overflow-x: clip`.
 - Google avis au-dessus du H1.
 
+## Critères design system (passe 2)
+
+- Bords : à 1440 px tout le contenu (figures, FAQ, footer) s'aligne sur x = 154 / 1286.
+- Aucune image affichée au-delà de sa largeur native (`naturalWidth`) en 1x.
+- Aucun texte visible sous 13 px.
+- Galerie : grille régulière, œuvres entières (contain), 2 colonnes sur mobile.
+- Mobile 390 : gutter 16 px partout (configurateur compris), boutons de CTA pleine largeur, pas de double filet dans le tiroir.
+
 ## Commande type
 
 ```text

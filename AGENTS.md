@@ -1,6 +1,6 @@
 # Art'Cadres Luxembourg — instructions agents
 
-Site statique dans `artcadres-site/` (généré par `python3 build.py`).
+Site statique à la racine du repo (généré par `python3 build.py`). Sources des pages légales : `contenu/`. Retours client en cours : `RETOURS-KATHIA-2026-10-30.md`.
 
 ## SEO (claude-seo v2)
 
@@ -20,7 +20,11 @@ Skills installés dans `.claude/skills/` (AgriciDaniel/claude-seo). Pour Cursor,
 
 **Copy :** toujours « nous », jamais « on ». Orange CTA = Contact uniquement.
 
-**Build :** `cd artcadres-site && python3 fetch_logos.py && python3 sync_assets.py && python3 build.py`
+**Build :** `python3 build.py` (à la racine du repo).
+
+**Rendez-vous :** calendrier cal.com sur `contact.html#rdv`. Mettre `CAL_LINK = "compte/type-de-rdv"` dans `build.py` (ou `CAL_LINK=... python3 build.py` pour tester). Vide = carte téléphone / e-mail.
+
+**Confidentialité :** ne jamais écrire que l'atelier ou la fabrication est à Hollerich (ni à Metz). Hollerich = la boutique.
 
 **Git :** après chaque modification du site, commit + `git push origin main` et `git push preview main` (Pages = remote `preview`).
 

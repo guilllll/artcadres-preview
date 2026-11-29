@@ -67,7 +67,7 @@
       document.body.style.left = "";
       document.body.style.right = "";
       document.body.style.width = "";
-      window.scrollTo(0, y);
+      window.scrollTo({ top: y, left: 0, behavior: "instant" });
     }
   }
   syncDrawer();
@@ -112,6 +112,11 @@
   });
   document.addEventListener("keydown", function (ev) {
     if (ev.key !== "Escape") return;
+    if (document.body.classList.contains("nav-open")) {
+      document.body.classList.remove("nav-open");
+      var tg = document.querySelector(".bar > .nav-toggle");
+      if (tg) tg.focus();
+    }
     document.querySelectorAll(".nav-dd.is-open").forEach(function (dd) {
       dd.classList.remove("is-open");
       var b = dd.querySelector(".nav-dd__btn");
@@ -289,7 +294,7 @@
     box.classList.remove("is-open");
     document.body.classList.remove("lbox-open");
     document.body.style.top = "";
-    window.scrollTo(0, sY);
+    window.scrollTo({ top: sY, left: 0, behavior: "instant" });
   }
   imgs.forEach(function (im) {
     im.classList.add("zoomable");
