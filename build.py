@@ -27,6 +27,20 @@ JS_VER = _asset_ver("script.js")
 # WordPress y est encore live (sinon Google consoliderait vers l'ancien site).
 # Au cutover DNS : SITE_URL = "https://artcadres.lu" + 301 (voir SEO/REDIRECTIONS-301.md).
 SITE_URL = "https://jfeosjfosi.github.io/artcadres-luxembourg"
+# Google Analytics 4 (même propriété que l'ancien artcadres.lu). Chargé uniquement après « Accepter ».
+GA4_ID = "G-TKPV3NNK46"
+SOCIAL = [
+    ("Facebook", "https://www.facebook.com/profile.php?id=100064057453207",
+     '<path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2L14.1 2.2C10.9 2.2 10.2 4.6 10.2 6.1v2.4H8v3.6h2.2V22h3.8v-9.9h2.9l.4-3.6H14z"/>'),
+    ("Instagram", "https://www.instagram.com/artcadres_luxembourg/",
+     '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2"/>'),
+    ("X (Twitter)", "https://twitter.com/ArtCadres",
+     '<path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/>'),
+    ("YouTube", "https://www.youtube.com/channel/UCtM0r48AFuU866f3fRU6mcA",
+     '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/>'),
+    ("Pinterest", "https://www.pinterest.fr/artcadreslux/",
+     '<path d="M12.2 2C6.7 2 4 5.9 4 9.2c0 2 .8 3.7 2.4 4.4.3.1.5 0 .6-.3l.2-1c.1-.3 0-.4-.2-.7-.5-.6-.8-1.3-.8-2.4 0-3.1 2.3-5.8 6-5.8 3.3 0 5.1 2 5.1 4.7 0 3.5-1.6 6.5-3.9 6.5-1.3 0-2.2-1-1.9-2.3.4-1.5 1.1-3.2 1.1-4.3 0-1-.5-1.8-1.6-1.8-1.3 0-2.3 1.3-2.3 3.1 0 1.1.4 1.9.4 1.9l-1.5 6.5c-.4 1.9-.1 4.3 0 4.5 0 .1.2.2.3.1.1-.1 1.5-1.9 2-3.6l.8-3c.4.7 1.5 1.4 2.7 1.4 3.6 0 6-3.3 6-7.6C19.8 5.2 16.9 2 12.2 2z"/>'),
+]
 # Calendrier cal.com (voir section Réservation plus bas) : "compte/type-de-rdv", vide = carte d'attente.
 CAL_LINK = os.environ.get("CAL_LINK", "")
 DATE_PUBLISHED = "2026-09-01"
@@ -169,6 +183,7 @@ def footer():
       <p><a href="mailto:contact@artcadres.lu">contact@artcadres.lu</a><br>
       <a href="tel:+35227849488">+352 27 84 94 88</a><br>
       2 bis rue de la toison d'or, L-2342 Luxembourg</p>
+      <div class="fsocial">{"".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{e(n)}"><svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg></a>' for n, u, p in SOCIAL)}</div>
     </div>
   </div>
   <div class="footer-legal">
@@ -176,6 +191,7 @@ def footer():
     <a href="conditions-generales-de-vente.html">CGV</a>
     <a href="politique-de-confidentialite.html">Confidentialité</a>
     <a href="politique-des-cookies.html">Cookies</a>
+    <button type="button" class="footer-legal__btn" data-consent-reset>Gérer les cookies</button>
   </div>
   <div class="footer-bottom">© 2026 Art'Cadres Luxembourg · Un savoir-faire d'encadrement depuis 1972.</div>
 </div></footer>'''
@@ -278,6 +294,7 @@ def schema_organization():
         "alternateName": "Art'Cadres Encadrement",
         "url": SITE_URL + "/",
         "logo": SITE_URL + "/assets/logo-artcadres-fonce.svg",
+        "sameAs": [u for _, u, _ in SOCIAL],
     }
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
@@ -522,8 +539,8 @@ def page(title, description, body, active, extra_head="", og_image=None, json_ld
 {body}
 </main>
 {footer()}
-<div class="ck" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
-  <p class="ck__txt">Nous utilisons des cookies uniquement pour afficher la carte Google Maps et le calendrier de réservation. <a href="politique-des-cookies.html">En savoir plus</a></p>
+<div class="ck" data-ga="{GA4_ID}" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p class="ck__txt">Nous utilisons des cookies pour afficher la carte Google Maps{' et le calendrier de réservation' if CAL_LINK else ''}, et pour mesurer l'audience du site (Google Analytics). <a href="politique-des-cookies.html">En savoir plus</a></p>
   <div class="ck__btns"><button type="button" class="btn2 ck__no" data-consent-refuse>Refuser</button><button type="button" class="btn ck__yes" data-consent-accept>Accepter</button></div>
 </div>
 <script defer src="script.js?v={JS_VER}"></script>
@@ -892,8 +909,8 @@ accueil_body = f'''<section id="acc">
     ("assets/kathia-grand-format.jpg", "Grands formats",
      "Des médailles aux panneaux de plusieurs mètres, pose sur site.",
      "encadrement-grand-format.html", False),
-    ("assets/rest-apres.jpg", "Restauration de tableaux",
-     "Diagnostic et restauration de tableaux.",
+    ("assets/rest-apres.jpg", "Restauration & dorure",
+     "Tableaux restaurés, cadres et miroirs dorés à la feuille.",
      "dorures-restauration.html", True),
     ("assets/tirage-photos-1.jpg", "Tirage photo",
      "Petits et grands formats, du 10 × 15 au 90 × 120 cm, sur papier photo professionnel.",
@@ -923,7 +940,7 @@ accueil_body = f'''<section id="acc">
 </div></section>
 <section id="gf" class="section"><div class="p-w">
 <div class="p-feat reveal">
-  <div><p class="p-stat">Du format intime au monumental</p><h2>Nous encadrons et installons sur site</h2><p>Des médailles aux panneaux muraux de plusieurs mètres : nous maîtrisons l'encadrement sur mesure et la pose en entreprise, pour les particuliers comme pour les institutions.</p>{btn_plain("Page grands formats", "encadrement-grand-format.html")}</div>
+  <div><p class="p-stat">Du format intime au monumental</p><h2>Nous encadrons et installons sur site</h2><p>Des médailles aux panneaux muraux de plusieurs mètres : nous maîtrisons l'encadrement sur mesure et la pose en entreprise, pour les particuliers comme pour les institutions.</p><div class="p-cta">{btn_plain("Page grands formats", "encadrement-grand-format.html")}</div></div>
   <div class="p-imgs"><div class="p-frame"><img src="assets/kathia-grand-format.jpg" alt="Kathia Neumann et un grand format avant la pose" loading="lazy"></div><div class="p-frame"><img src="assets/ent-oeuvre-situ.jpg" alt="Grand format encadré, en situation" loading="lazy"></div></div>
 </div>
 <h3 class="p-objh reveal">Nous encadrons tout type d'objet</h3>
@@ -1136,7 +1153,7 @@ standard_body = f'''<section class="section"><div class="p-w">
 <section class="section section--alt"><div class="p-w">
 <h2 class="p-h2 reveal">Bois ou aluminium, ce que vous obtenez</h2>
 {icon_row([("frame", "Les cadres bois", "Dorés, bruts ou en couleur : du bois naturel aux finitions métallisées, en passant par les patines à l'ancienne."), ("size", "Les cadres aluminium", "Ils se montent et se démontent à la main, sans outil. Tournettes rivetées sur dos MDF, verre minéral 2 mm à chants polis."), ("shield", "Certifiés FSC®, fabriqués en Allemagne", "Bois issu de forêts gérées de façon responsable. Nous sommes revendeur Nielsen à Luxembourg.")])}
-{strip(["assets/std-portrait-situ.jpg", "assets/std-arbre-situ.jpg"], 2, ["Cadre fin et tirage contemporain in situ", "Caisse noire et photographie, intérieur contemporain"])}
+{strip(["assets/std-portrait-situ.jpg", "assets/std-arbre-situ.jpg"], 2, ["Cadre fin et tirage contemporain, en situation", "Caisse noire et photographie, intérieur contemporain"])}
 </div></section>
 <section class="section"><div class="p-w">
 <div class="p-story reveal">
@@ -1290,7 +1307,7 @@ REAL_ITEMS = [(f"assets/gal-{i:02d}.jpg", cap) for i, cap in [
     (6, "Aquarelle · cadre rose et passe-partout"),
     (7, "Lithographie · cadre noir et passe-partout"),
     (9, "Peinture · cadre bleu"),
-    (11, "Peinture in situ · cadre bois"),
+    (11, "Peinture en situation · cadre bois"),
     (12, "Affiche · cadre chêne"),
     (13, "Série photographique · accrochage en grille"),
     (14, "Portrait · cadre doré à l'ancienne"),
@@ -1326,9 +1343,50 @@ EXPO_ITEMS = [
 GAL_ITEMS = REAL_ITEMS + EXPO_ITEMS
 
 
+def _img_size(path):
+    """Largeur, hauteur d'un JPEG (lecture du marqueur SOF, sans dépendance)."""
+    import struct
+    with open(os.path.join(OUT, path), "rb") as fh:
+        data = fh.read()
+    i = 2
+    while i < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2):
+            h, w = struct.unpack(">HH", data[i + 5:i + 9])
+            return w, h
+        i += 2 + struct.unpack(">H", data[i + 2:i + 4])[0]
+    return 1, 1
+
+
+def _orient(src):
+    w, h = _img_size(src)
+    return "l" if w > h * 1.1 else "p"
+
+
+def _rows_by_orientation(items, cols=3):
+    """Regroupe les images par orientation pour que chaque rangée de 3 soit homogène."""
+    p = [it for it in items if _orient(it[0]) == "p"]
+    l = [it for it in items if _orient(it[0]) == "l"]
+    out = []
+    while len(p) >= cols or len(l) >= cols:
+        if len(p) >= cols:
+            out += p[:cols]; p = p[cols:]
+        if len(l) >= cols:
+            out += l[:cols]; l = l[cols:]
+    return out + p + l
+
+
 def gal_grid(items, eager_n=0):
+    items = _rows_by_orientation(items)
+    kinds = [_orient(s) for s, _ in items]
+    for r in range(0, len(kinds), 3):
+        if len(set(kinds[r:r + 3])) > 1:
+            kinds[r:r + 3] = ["q"] * len(kinds[r:r + 3])
     cells = "".join(
-        f'<figure class="g-cell reveal"><div class="g-frame"><img src="{src}" '
+        f'<figure class="g-cell g-cell--{kinds[i]} reveal"><div class="g-frame"><img src="{src}" '
         f'alt="{e(cap)}" loading="{"eager" if i < eager_n else "lazy"}"></div>'
         f'<figcaption class="g-cap">{e(cap)}</figcaption></figure>'
         for i, (src, cap) in enumerate(items))
@@ -1390,7 +1448,7 @@ contact_body = f'''<section id="contact" class="section"><div class="p-w">
 </div>
 <div class="c-map reveal">
   <iframe title="Carte Art'Cadres Luxembourg, Hollerich" data-consent-src="https://maps.google.com/maps?q=2+bis+rue+de+la+toison+d%27or,+L-2342+Luxembourg&amp;hl=fr&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-  <div class="c-map__gate"><p>La carte Google Maps dépose des cookies.</p><button type="button" class="btn2" data-consent-accept>Afficher la carte</button></div>
+  <div class="c-map__gate"><p>La carte Google Maps dépose des cookies.</p><button type="button" class="btn2" data-consent-one>Afficher la carte</button></div>
 </div>
 </div></section>'''
 
@@ -1411,11 +1469,14 @@ if CAL_LINK:
     })
     rdv_embed = f"""<div class="rdv-embed reveal"><div id="cal-rdv" class="rdv-embed__cal"></div>
   <noscript><p class="rdv-embed__nojs"><a href="https://cal.com/{CAL_LINK}">Ouvrir le calendrier de réservation</a></p></noscript></div>
+<div class="c-map__gate"><p>Le calendrier de réservation dépose des cookies.</p><button type="button" class="btn2" data-consent-one>Afficher le calendrier</button></div>
 <script>
+window.acLoadCal = function () {{
 (function (C, A, L) {{ var p = function (a, ar) {{ a.q.push(ar); }}; var d = C.document; C.Cal = C.Cal || function () {{ var cal = C.Cal; var ar = arguments; if (!cal.loaded) {{ cal.ns = {{}}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; }} if (ar[0] === L) {{ var api = function () {{ p(api, arguments); }}; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") {{ cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); }} else p(cal, ar); return; }} p(cal, ar); }}; }})(window, "https://app.cal.com/embed/embed.js", "init");
 Cal("init", "rdv", {{ origin: "https://app.cal.com" }});
 Cal.ns.rdv("inline", {{ elementOrSelector: "#cal-rdv", calLink: {json.dumps(CAL_LINK)}, config: {cal_cfg} }});
 Cal.ns.rdv("ui", {cal_ui});
+}};
 </script>"""
 else:
     rdv_embed = f'''<div class="rdv-card reveal">

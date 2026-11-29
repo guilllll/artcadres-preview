@@ -305,7 +305,7 @@
   });
 })();
 
-/* Consentement cookies (équivalent de la bannière Axeptio de l'ancien site) */
+/* Consentement cookies (remplace Axeptio de l'ancien site) : carte, calendrier et GA4 seulement après « Accepter » */
 (function () {
   var KEY = "ac-consent";
   var box = document.querySelector(".ck");
@@ -316,11 +316,36 @@
       f.src = f.getAttribute("data-consent-src"); f.removeAttribute("data-consent-src");
       var g = f.parentNode.querySelector(".c-map__gate"); if (g) g.remove();
     });
+    if (window.acLoadCal && !window.__calLoaded) { window.__calLoaded = true; window.acLoadCal(); }
+    document.querySelectorAll(".c-map__gate").forEach(function (g) { g.remove(); });
   }
-  function decide(v) { set(v); if (box) box.hidden = true; if (v === "yes") loadEmbeds(); }
+  function loadGA() {
+    var id = box && box.getAttribute("data-ga");
+    if (!id || window.__gaLoaded) return; window.__gaLoaded = true;
+    var sc = document.createElement("script"); sc.async = true;
+    sc.src = "https://www.googletagmanager.com/gtag/js?id=" + id; document.head.appendChild(sc);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date()); window.gtag("config", id, { anonymize_ip: true });
+  }
+  function decide(v) { set(v); if (box) box.hidden = true; if (v === "yes") { loadEmbeds(); loadGA(); } }
   document.querySelectorAll("[data-consent-accept]").forEach(function (b) { b.addEventListener("click", function () { decide("yes"); }); });
   document.querySelectorAll("[data-consent-refuse]").forEach(function (b) { b.addEventListener("click", function () { decide("no"); }); });
+  /* Bouton d'une seule intégration (carte ou calendrier) : charge cet élément, sans accepter Google Analytics */
+  document.querySelectorAll("[data-consent-one]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var wrap = b.closest(".c-map, .rdv-embed"); if (!wrap) return;
+      var f = wrap.querySelector("iframe[data-consent-src]");
+      if (f) { f.src = f.getAttribute("data-consent-src"); f.removeAttribute("data-consent-src"); }
+      if (wrap.classList.contains("rdv-embed") && window.acLoadCal && !window.__calLoaded) { window.__calLoaded = true; window.acLoadCal(); }
+      var g = wrap.querySelector(".c-map__gate"); if (g) g.remove();
+    });
+  });
+  /* « Gérer les cookies » : rouvre la bannière */
+  document.querySelectorAll("[data-consent-reset]").forEach(function (b) {
+    b.addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) {} if (box) { box.hidden = false; var y = box.querySelector("[data-consent-accept]"); if (y) y.focus(); } });
+  });
   var v = get();
-  if (v === "yes") loadEmbeds();
+  if (v === "yes") { loadEmbeds(); loadGA(); }
   else if (!v && box) box.hidden = false;
 })();

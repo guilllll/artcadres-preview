@@ -861,7 +861,7 @@ body.lbox-open{position:fixed;left:0;right:0;width:100%;overflow:hidden;}
 /* Standards strip-2 : même cadrage pour les deux visuels, hauteur plafonnée */
 .strip-2 .p-scell .p-frame{padding:0;border:var(--s2) solid var(--mat);box-shadow:0 0 0 1px var(--line),var(--shadow);overflow:hidden;}
 .strip-2 .p-scell img{max-height:520px;object-fit:cover;}
-.strip-2 .p-scell img[src*="std-arbre-situ"]{transform:scale(1.5);}/* le fichier a des marges blanches intégrées */
+
 /* CTA mobile : une règle pour tout le site */
 @media(max-width:480px){
   .p-cta,.c-book,.rdv-card__btns,.g-cta,.hist-end,.cfg-foot,#acc .p-btns,#acc .p-cta__action{flex-direction:column;align-items:stretch;}
@@ -895,3 +895,34 @@ body.lbox-open{position:fixed;left:0;right:0;width:100%;overflow:hidden;}
 .c-map__gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);text-align:center;padding:var(--s4);}
 .c-map__gate p{margin:0;color:var(--muted);font-size:var(--t-card,15px);}
 .c-map__gate .btn2{cursor:pointer;background:var(--mat);font:inherit;font-weight:600;}
+/* Réseaux sociaux (footer) */
+.fsocial{display:flex;gap:var(--s2);margin-top:var(--s3);}
+.fsocial a{width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,#fff 22%,transparent);display:inline-flex;align-items:center;justify-content:center;color:#e9e1d7;transition:background .3s ease,color .3s ease;}
+.fsocial a:hover{background:#fff;color:var(--ink);text-decoration:none;}
+.fsocial svg{width:18px;height:18px;fill:currentColor;}
+.rdv-embed{position:relative;}
+.footer-legal__btn{appearance:none;background:none;border:0;padding:0;font:inherit;font-size:13px;color:#b6a897;cursor:pointer;}.footer-legal__btn:hover{color:#fff;}
+
+body.nav-open .ck{display:none;}
+/* Galerie : rangées homogènes (portrait 4/5, paysage 4/3), cadres entiers */
+#realisations .g-cell--p .g-frame,#expo-vente .g-cell--p .g-frame{aspect-ratio:4/5!important;}
+#realisations .g-cell--l .g-frame,#expo-vente .g-cell--l .g-frame{aspect-ratio:4/3!important;}
+#realisations .g-frame,#expo-vente .g-frame{display:flex;align-items:center;justify-content:center;}
+#realisations .g-frame img,#expo-vente .g-frame img{width:100%!important;height:100%!important;object-fit:contain!important;}
+/* Pages légales : largeur de lecture */
+.legal__body{max-width:68ch;}
+/* Devis accueil : bouton et note centrés sur la même ligne */
+#acc .p-cta__action{align-items:center;}
+#acc .p-cta__action .btn{margin-top:0;}
+/* Bannière cookies : alignée sur la grille, deux choix de même poids */
+.ck{max-width:440px;right:max(var(--gutter),calc((100vw - var(--maxw)) / 2 + var(--gutter)));}
+.ck .ck__no{background:var(--ink);color:#fff;border-color:var(--ink);}
+.ck .ck__no:hover{background:color-mix(in srgb,var(--ink) 85%,#fff);}
+/* Partenaires : logos alignés */
+.partner-card__mark{height:56px;}
+.partner-card__logo{max-height:40px;object-position:left center;}
+/* Contact : zone carte plus compacte tant qu'elle n'est pas chargée */
+#contact .c-map:has(.c-map__gate){aspect-ratio:auto;height:280px;}
+/* Restauration : photos paysage à leur taille naturelle */
+.rest-ba img{aspect-ratio:auto!important;height:auto!important;min-height:0!important;}
+#realisations .g-cell--q .g-frame,#expo-vente .g-cell--q .g-frame{aspect-ratio:1/1!important;}
