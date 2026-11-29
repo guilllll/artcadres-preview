@@ -48,3 +48,9 @@ Le menu déroulant « Encadrement » devient « Services » : Encadrement sur me
 - Captures Playwright 1440×900 et 390×844 de chaque page touchée (pleine page).
 - Trois vérificateurs indépendants et hostiles : (a) contenu / retours Kathia, (b) design system et UX desktop, (c) mobile et bugs. On boucle tant qu'un vérificateur bloque.
 - Puis commit, `git push origin main` et `git push preview main`.
+
+## Suivi du 30/11/2026
+- Techniques signature : photos d'origine non recadrées (mail « Nos techniciens signatures », dossier ArtCadres-refs), cadres entiers.
+- Tableau de Paris (gal-20) retiré de l'expo-vente : pas en vente.
+- Logos officiels : Larson-Juhl (larsonjuhl.eu) et Cinabre Gallery (cinabre.com). Cinabre = objets d'art et luminaires en bronze, Paris.
+- Mentions légales réécrites en droit luxembourgeois (RGPD, CNPD). Reste à fournir : numéro RCS / forme juridique. CGV : droit luxembourgeois.

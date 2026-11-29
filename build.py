@@ -1248,12 +1248,12 @@ institutions_body = f'''<section class="section"><div class="p-w">
 
 # ================= PARTENAIRES =================
 PARTNERS = [
-    ("word", "larson", "Larson-Juhl", "Moulures d'encadrement",
+    ("img", "logo-larson-juhl.svg", "Larson-Juhl", "Moulures d'encadrement",
      "Des moulures d'exception, des bois naturels aux finitions dorées, pour nos encadrements sur mesure."),
     ("img", "logo-nielsen.svg", "Nielsen Design", "Cadres et baguettes",
      "Le fabricant allemand de cadres en aluminium et en bois, certifiés FSC®. Nous sommes revendeur Nielsen à Luxembourg : configurateur en ligne et Click & Collect à la boutique."),
-    ("word", "cinabre", "Cinabre Gallery", "Galerie d'art · Paris",
-     "Une galerie parisienne avec laquelle nous partageons le goût des artistes et des œuvres originales."),
+    ("img", "logo-cinabre.png", "Cinabre Gallery", "Objets d'art en bronze · Paris",
+     "Objets d'art, luminaires et miroirs en bronze, créés à Paris selon le savoir-faire de la fonderie."),
 ]
 
 
@@ -1318,7 +1318,6 @@ EXPO_ITEMS = [
     ("assets/expo-03.jpg", "Venise · huile encadrée"),
     ("assets/gal-05.jpg", "Street-art · pièce unique"),
     ("assets/gal-08.jpg", "Peinture figurative"),
-    ("assets/gal-20.jpg", "Paris · œuvre encadrée sous passe-partout"),
 ]
 GAL_ITEMS = REAL_ITEMS + EXPO_ITEMS
 

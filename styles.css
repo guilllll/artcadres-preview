@@ -880,3 +880,4 @@ body.lbox-open{position:fixed;left:0;right:0;width:100%;overflow:hidden;}
 /* Devis accueil : bouton et note sur la même ligne */
 @media(min-width:900px){#acc .p-cta__action{flex-wrap:nowrap;}#acc .p-cta__note{white-space:nowrap;}}
 .p-hero > :has(img[src*="cimaise-salon"]){justify-self:end;}
+.tech-card__img{aspect-ratio:1/1;}
