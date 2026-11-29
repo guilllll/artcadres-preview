@@ -881,3 +881,17 @@ body.lbox-open{position:fixed;left:0;right:0;width:100%;overflow:hidden;}
 @media(min-width:900px){#acc .p-cta__action{flex-wrap:nowrap;}#acc .p-cta__note{white-space:nowrap;}}
 .p-hero > :has(img[src*="cimaise-salon"]){justify-self:end;}
 .tech-card__img{aspect-ratio:1/1;}
+/* Bannière cookies */
+.ck{position:fixed;left:var(--gutter);right:var(--gutter);bottom:var(--gutter);z-index:2500;max-width:560px;margin-left:auto;background:var(--mat);border:1px solid var(--line);border-radius:var(--r-frame);box-shadow:var(--shadow);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);}
+.ck[hidden]{display:none;}
+.ck__txt{margin:0;font-size:var(--t-card,15px);line-height:1.55;color:var(--muted);}
+.ck__txt a{color:var(--ink);}
+.ck__btns{display:flex;gap:var(--s2);justify-content:flex-end;flex-wrap:wrap;}
+.ck .btn,.ck .btn2{height:44px;min-height:44px;width:auto!important;padding:0 var(--s4);cursor:pointer;font:inherit;font-weight:600;}
+.ck .btn2{background:none;}
+.ck .btn{border:0;}
+@media(max-width:479px){.ck__btns > *{flex:1;}}
+.c-map{position:relative;}
+.c-map__gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);text-align:center;padding:var(--s4);}
+.c-map__gate p{margin:0;color:var(--muted);font-size:var(--t-card,15px);}
+.c-map__gate .btn2{cursor:pointer;background:var(--mat);font:inherit;font-weight:600;}

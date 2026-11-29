@@ -522,6 +522,10 @@ def page(title, description, body, active, extra_head="", og_image=None, json_ld
 {body}
 </main>
 {footer()}
+<div class="ck" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p class="ck__txt">Nous utilisons des cookies uniquement pour afficher la carte Google Maps et le calendrier de réservation. <a href="politique-des-cookies.html">En savoir plus</a></p>
+  <div class="ck__btns"><button type="button" class="btn2 ck__no" data-consent-refuse>Refuser</button><button type="button" class="btn ck__yes" data-consent-accept>Accepter</button></div>
+</div>
 <script defer src="script.js?v={JS_VER}"></script>
 </body>
 </html>''')
@@ -1385,7 +1389,8 @@ contact_body = f'''<section id="contact" class="section"><div class="p-w">
   <p>La boutique est à Hollerich : 2 bis rue de la toison d'or, L-2342. Parking à 50 m. Rendez-vous du mercredi au samedi, 10 h à 18 h. Conseil et installation à domicile, pose des grands formats dans un rayon d'environ 25 km.</p>
 </div>
 <div class="c-map reveal">
-  <iframe title="Carte Art'Cadres Luxembourg, Hollerich" src="https://maps.google.com/maps?q=2+bis+rue+de+la+toison+d%27or,+L-2342+Luxembourg&amp;hl=fr&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <iframe title="Carte Art'Cadres Luxembourg, Hollerich" data-consent-src="https://maps.google.com/maps?q=2+bis+rue+de+la+toison+d%27or,+L-2342+Luxembourg&amp;hl=fr&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <div class="c-map__gate"><p>La carte Google Maps dépose des cookies.</p><button type="button" class="btn2" data-consent-accept>Afficher la carte</button></div>
 </div>
 </div></section>'''
 

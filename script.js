@@ -304,3 +304,23 @@
     if (e.key === "Escape" && box && box.classList.contains("is-open")) close();
   });
 })();
+
+/* Consentement cookies (équivalent de la bannière Axeptio de l'ancien site) */
+(function () {
+  var KEY = "ac-consent";
+  var box = document.querySelector(".ck");
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function loadEmbeds() {
+    document.querySelectorAll("iframe[data-consent-src]").forEach(function (f) {
+      f.src = f.getAttribute("data-consent-src"); f.removeAttribute("data-consent-src");
+      var g = f.parentNode.querySelector(".c-map__gate"); if (g) g.remove();
+    });
+  }
+  function decide(v) { set(v); if (box) box.hidden = true; if (v === "yes") loadEmbeds(); }
+  document.querySelectorAll("[data-consent-accept]").forEach(function (b) { b.addEventListener("click", function () { decide("yes"); }); });
+  document.querySelectorAll("[data-consent-refuse]").forEach(function (b) { b.addEventListener("click", function () { decide("no"); }); });
+  var v = get();
+  if (v === "yes") loadEmbeds();
+  else if (!v && box) box.hidden = false;
+})();
