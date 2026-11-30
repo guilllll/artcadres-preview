@@ -817,7 +817,7 @@ GAL_TEASER = [
     ("assets/real-01.jpg", "Illustration, caisse noire et passe-partout"),
 ]
 gal_teaser_html = "".join(
-    f'<a class="gal-teaser__cell" href="notre-galerie.html"><img src="{img}" alt="{e(cap)}" loading="lazy"></a>'
+    f'<a class="gal-teaser__cell" href="notre-galerie.html#realisations"><span class="gal-teaser__img"><img src="{img}" alt="{e(cap)}" loading="lazy"></span><span class="gal-teaser__cap">{e(cap)}</span></a>'
     for img, cap in GAL_TEASER)
 
 FAQ_HOME = [

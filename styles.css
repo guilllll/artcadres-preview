@@ -926,3 +926,17 @@ body.nav-open .ck{display:none;}
 /* Restauration : photos paysage à leur taille naturelle */
 .rest-ba img{aspect-ratio:auto!important;height:auto!important;min-height:0!important;}
 #realisations .g-cell--q .g-frame,#expo-vente .g-cell--q .g-frame{aspect-ratio:1/1!important;}
+/* Œuvres encadrées : toujours montrées EN ENTIER, sur fond passe-partout (pas de recadrage) */
+.p-obj img,.inst-card__img img,.p-strip .p-scell img,.realisations .p-frame img,
+#acc .metier__item img[src*="rest-apres"],#acc .metier__item img[src*="tirage-photos"],#acc .metier__item img[src*="histoire-atelier-1"],#acc .metier__item img[src*="std-nielsen"],
+img[src*="biblio-kathia"],img[src*="std-"],img[src*="ref-"]{object-fit:contain!important;background:var(--mat);}
+.p-obj img{object-position:center;}
+.inst-card__img{background:var(--mat);padding:var(--s2);}
+.p-strip .p-scell img{transform:none!important;}
+/* Aperçu galerie accueil : cadres entiers + légende */
+.gal-teaser__cell{aspect-ratio:auto!important;display:flex;flex-direction:column;gap:var(--s2);overflow:visible;border-radius:0;text-decoration:none;color:var(--ink);}
+.gal-teaser__img{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;background:var(--mat);border:1px solid var(--line);border-radius:var(--r-frame);box-shadow:var(--shadow);padding:var(--s2);overflow:hidden;}
+.gal-teaser__img img{width:100%!important;height:100%!important;object-fit:contain!important;}
+.gal-teaser__cap{font-size:14px;font-weight:600;line-height:1.35;}
+.gal-teaser__cell:hover .gal-teaser__img img{transform:none;}
+.gal-teaser__img{aspect-ratio:1/1;}
