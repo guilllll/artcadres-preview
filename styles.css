@@ -947,3 +947,18 @@ img[src*="biblio-kathia"],img[src*="std-"],img[src*="ref-"]{object-fit:contain!i
 @media(max-width:1079px){.footer-legal a,.footer-legal__btn{display:inline-block;padding:13px 0;}}
 @media(min-width:600px) and (max-width:1079px){.footer-cols{grid-template-columns:1fr 1fr;}.footer-cols .footer-logo{grid-column:1/-1;}}
 @media(max-width:759px){.gal-teaser .gal-teaser__cell:nth-child(9):last-child{display:none;}}
+/* Correctifs QA finale */
+img[src*="logo-ref"],img[src*="logos/"]{background:none!important;object-fit:contain;}
+.ref-showcase__frame img{object-fit:cover!important;background:none!important;}
+.ref-showcase__frame img[src*="biblio-kathia"]{object-position:50% 30%;}
+/* Galerie : dernière rangée incomplète centrée */
+@media(min-width:700px){
+  #realisations .g-grid,#expo-vente .g-grid{display:flex!important;flex-wrap:wrap;justify-content:center;gap:var(--s4);}
+  #realisations .g-cell,#expo-vente .g-cell{flex:0 0 calc((100% - 2 * var(--s4)) / 3);margin:0;}
+}
+/* Restauration : avant / après de même taille */
+.rest-ba{display:grid;grid-template-columns:1fr;gap:var(--s2);align-items:start;}
+@media(min-width:760px){.rest-ba{grid-template-columns:1fr 1fr;}}
+.rest-ba .rest-step{max-width:none!important;}
+.rest-ba .p-frame{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;}
+.rest-ba img{width:100%!important;height:100%!important;object-fit:contain!important;}

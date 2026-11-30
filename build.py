@@ -1187,7 +1187,7 @@ FAQ_DORURES = [
      "Après diagnostic. Les séchages ne se précipitent pas. Un nettoyage de vernis et une dorure locale se comptent en semaines, pas en 48 h. Nous posons un planning avec vous dès le devis."),
 ]
 dorures_body = f'''<section id="dor" class="section"><div class="p-w">
-{content_hero("Dorure & restauration", "Restauration de tableaux au Luxembourg", "<p>Préserver une œuvre, c'est aussi préserver son histoire.</p><p>Avec le temps, vernis jaunis, poussières, salissures, déchirures ou autres altérations peuvent modifier l'aspect d'un tableau et fragiliser sa conservation. Chez Art'Cadres Luxembourg, chaque œuvre fait l'objet d'un examen attentif avant toute intervention, afin de déterminer les soins les plus adaptés à son état et à sa nature.</p><p>Nettoyage, restauration, conservation ou dorure, nous vous accompagnons avec une priorité : respecter l'œuvre, son histoire et son intégrité.</p>", "assets/rest-apres.jpg", "Tableau restauré et cadre doré à la feuille", eager_img=True)}
+{content_hero("Dorure & restauration", "Restauration de tableaux au Luxembourg", "<p>Préserver une œuvre, c'est aussi préserver son histoire.</p><p>Avec le temps, vernis jaunis, poussières, salissures, déchirures ou autres altérations peuvent modifier l'aspect d'un tableau et fragiliser sa conservation. Chez Art'Cadres Luxembourg, chaque œuvre fait l'objet d'un examen attentif avant toute intervention, afin de déterminer les soins les plus adaptés à son état et à sa nature.</p><p>Nettoyage, restauration, conservation ou dorure, nous vous accompagnons avec une priorité : respecter l'œuvre, son histoire et son intégrité.</p>", "assets/rest-apres.jpg", "Dorure d'un cadre à la feuille", eager_img=True)}
 {icon_row([("shield", "Diagnostic sur place", "Nous étudions chaque œuvre avant toute intervention."), ("photo", "Restauration de tableaux", "Nettoyage, consolidation et harmonisation, dans le respect de la matière."), ("frame", "Dorure à la feuille", "Cadres, miroirs et objets dorés selon les techniques traditionnelles.")])}
 {rest_gallery()}
 </div></section>
@@ -1318,7 +1318,6 @@ REAL_ITEMS = [(f"assets/gal-{i:02d}.jpg", cap) for i, cap in [
     (21, "Photographie ancienne · cadre ovale doré"),
     (22, "Sérigraphie limitée"),
     (23, "Estampe · cadre noir et passe-partout"),
-    (24, "Objets en volume · caisse"),
 ]] + [(f"assets/real-{i:02d}.jpg", cap) for i, cap in [
     (1, "Illustration · caisse noire et passe-partout"),
     (2, "Dessin graphique · cadre noir"),
