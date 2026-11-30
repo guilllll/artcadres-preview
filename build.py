@@ -180,6 +180,7 @@ def footer():
     </div></div>
     <div class="fcol"><h3>Nous contacter</h3>
       <p>Une œuvre à encadrer, restaurer, ou une question ? <a href="contact.html">Écrivez-nous</a>.</p>
+      <p><a class="fbook" href="contact.html#rdv">Prendre rendez-vous</a></p>
       <p><a href="mailto:contact@artcadres.lu">contact@artcadres.lu</a><br>
       <a href="tel:+35227849488">+352 27 84 94 88</a><br>
       2 bis rue de la toison d'or, L-2342 Luxembourg</p>
@@ -1497,6 +1498,7 @@ rdv_section = f'''
 {rdv_embed}
 </div></div></section>'''
 contact_body = contact_body + rdv_section
+accueil_body = accueil_body.replace('<section id="faq"', rdv_section.replace('class="section section--alt"', 'class="section section--alt"', 1) + '\n<section id="faq"', 1)
 
 # ================= CONFIGURATEUR =================
 CFG_URL = "https://nielsen.oxyz.studio/project/new/3b83739c106fa33d171be9a151d26ab9/app"

@@ -963,3 +963,5 @@ img[src*="logo-ref"],img[src*="logos/"]{background:none!important;object-fit:con
 .rest-ba .p-frame{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;}
 .rest-ba img{width:100%!important;height:100%!important;object-fit:contain!important;}
 .p-story figure img[src*="boutique-kathia"]{aspect-ratio:4/3;object-fit:cover;object-position:50% 45%;}
+.site-footer .fbook{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--accent);color:#fff;font-weight:600;text-decoration:none;}
+.site-footer .fbook:hover{color:#fff;text-decoration:none;filter:brightness(1.05);}
