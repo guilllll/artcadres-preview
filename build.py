@@ -237,7 +237,6 @@ def schema_local():
         "founder": {"@id": SITE_URL + "/#kathia"},
         "employee": [
             {"@id": SITE_URL + "/#kathia"},
-            {"@id": SITE_URL + "/#sylvie"},
         ],
         "makesOffer": [
             {"@type": "Offer", "itemOffered": {
@@ -509,8 +508,8 @@ def page(title, description, body, active, extra_head="", og_image=None, json_ld
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">
-  <meta name="robots" content="{'noindex, nofollow' if noindex else 'index, follow'}">
-  <meta name="theme-color" content="#2c1f17">
+  <meta name="robots" content="{'noindex, nofollow' if (noindex or 'github.io' in SITE_URL) else 'index, follow'}">
+  <meta name="theme-color" content="#191919">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -815,7 +814,7 @@ GAL_TEASER = [
     ("assets/gal-06.jpg", "Aquarelle, cadre rose et passe-partout"), ("assets/gal-07.jpg", "Lithographie, cadre noir et passe-partout"),
     ("assets/gal-13.jpg", "Série photographique en grille"), ("assets/gal-14.jpg", "Portrait, cadre doré à l'ancienne"),
     ("assets/gal-18.jpg", "Paysage, cadre baroque"), ("assets/gal-21.jpg", "Photographie ancienne, cadre ovale doré"),
-    ("assets/gal-15.jpg", "Tirage photo, passe-partout et verre True Color protection UV"),
+    ("assets/gal-15.jpg", "Tirage photo et encadrement passe-partout avec verre True Color protection UV"),
 ]
 gal_teaser_html = "".join(
     f'<a class="gal-teaser__cell" href="notre-galerie.html#realisations"><span class="gal-teaser__img"><img src="{img}" alt="{e(cap)}" loading="lazy"></span><span class="gal-teaser__cap">{e(cap)}</span></a>'
@@ -833,7 +832,7 @@ FAQ_HOME = [
     ("Puis-je composer mon cadre en ligne sans venir ?",
      "Oui, pour les formats courants Nielsen. Choisissez baguette, passe-partout et verre dans le configurateur : le prix s'affiche tout de suite, sans engagement. Le retrait se fait à la boutique (pas d'envoi postal). Pour une œuvre fragile, un objet, une médaille, un textile, un verre de conservation ou un format hors catalogue, un passage à Hollerich reste le plus sûr. Le configurateur ne voit pas le grain du papier ni l'épaisseur d'un relief : ces choix se font autour de la table, avec les échantillons. Vous pouvez commencer en ligne, puis affiner le montage avec nous, à la boutique."),
     ("Encadrez-vous les très grands formats ?",
-     "Oui. Des médailles aux panneaux muraux de plusieurs mètres : nous encadrons et installons sur site, dans un rayon d'environ 25 km autour de Luxembourg-Ville, plus loin pour les comptes suivis (Betzdorf, Metz). Deloitte, Accor, SES et la Bibliothèque nationale du Luxembourg nous ont confié des pièces monumentales et des grands formats posés in situ. Le grand format n'est pas un cadre agrandi : il faut un châssis adapté, un verre ou un plexi calculé, et une pose à deux. Particuliers, artistes et collectionneurs : même exigence. Voir la page dédiée aux grands formats."),
+     "Oui. Des médailles aux panneaux muraux de plusieurs mètres : nous encadrons et installons sur site, dans un rayon d'environ 25 km autour de Luxembourg-Ville, plus loin pour les comptes suivis (Betzdorf par exemple). Deloitte, Accor, SES et la Bibliothèque nationale du Luxembourg nous ont confié des pièces monumentales et des grands formats posés in situ. Le grand format n'est pas un cadre agrandi : il faut un châssis adapté, un verre ou un plexi calculé, et une pose à deux. Particuliers, artistes et collectionneurs : même exigence. Voir la page dédiée aux grands formats."),
     ("Restaurez-vous les tableaux, ou uniquement l'encadrement ?",
      "Nous restaurons aussi. Vernis jaunis, salissures, petites déchirures, soulèvements de couche picturale : le diagnostic se fait en boutique, selon une méthode de conservation (tests, réversibilité, matériaux adaptés), pas une retouche décorative. Nous ne repeignons pas une œuvre au neuf. L'encadrement et la dorure à la feuille viennent ensuite, quand la pièce le demande. Apportez le tableau sans le démonter vous-même. Devis écrit, aucune intervention sans votre accord."),
     ("Quelle est la différence avec un cadre prêt-à-poser ?",
@@ -873,9 +872,9 @@ avis_cards = "".join(
 POLAROIDS = [
     ("assets/boutique-kathia.jpg", "Kathia Neumann dans la boutique Art'Cadres à Hollerich"),
     ("assets/boutique-salle.jpg", "La boutique Art'Cadres à Hollerich, échantillons Nielsen"),
-    ("assets/histoire-atelier-1.jpg", "Œuvre encadrée sur chevalet"),
-    ("assets/histoire-atelier-2.jpg", "Commande institutionnelle, avant la pose"),
-    ("assets/ac-mesure-2.jpg", "Échantillons de moulures"),
+    ("assets/boutique-mur.jpg", "Mur de baguettes de la boutique"),
+    ("assets/boutique-salle-2.jpg", "Intérieur de la boutique Art'Cadres"),
+    ("assets/kathia-grand-format.jpg", "Kathia Neumann et un grand format"),
 ]
 
 accueil_body = f'''<section id="acc">
@@ -898,7 +897,7 @@ accueil_body = f'''<section id="acc">
   <div class="p-services reveal-in">{svc_html}</div>
   <div class="p-story reveal">
     <div class="p-intro"><h2>Un savoir-faire transmis depuis 1972</h2><div class="p-body"><p>L'histoire débute à Metz en 1972, autour d'un métier, d'un savoir-faire artisanal et d'une passion pour l'encadrement.</p><p>Forte de plus de 30 ans d'expérience, Kathia Neumann poursuit aujourd'hui cette histoire au Luxembourg avec Art'Cadres, en associant tradition artisanale, exigence et regard contemporain.</p><p>De l'œuvre personnelle à la pièce de collection, du petit format aux réalisations monumentales, chaque projet bénéficie de la même attention. Particuliers, artistes, galeries, architectes et institutions nous confient leurs œuvres pour des réalisations entièrement sur mesure.</p><p>Notre atelier propose également des tirages photographiques, y compris en grand format, ainsi que des solutions adaptées aux projets les plus spécifiques.</p></div></div>
-    <figure><div class="p-frame"><img src="assets/histoire-mchat.jpg" alt="Un savoir-faire transmis depuis 1972" width="1200" height="900" loading="eager"></div></figure>
+    <figure><div class="p-frame"><img src="assets/boutique-salle.jpg" alt="La boutique Art'Cadres à Hollerich" width="1200" height="900" loading="eager"></div></figure>
   </div>
   {metier_grid("Art'Cadres Luxembourg", [
     ("assets/histoire-atelier-1.jpg", "Encadrement sur mesure",
@@ -998,7 +997,7 @@ tirage_section = '''<section id="tirage" class="section"><div class="p-w">
       </div>
       <div class="p-cta"><a class="btn2" href="tirage-photo.html">Découvrir le tirage photo</a></div>
     </div>
-    <figure><div class="p-frame"><img src="assets/tirage-boutique.jpg" alt="Traceur Epson grand format pour les tirages photo" loading="lazy"></div></figure>
+    <figure><div class="p-frame"><img src="assets/tirage-affiches.jpg" alt="Tirages photo et affiches prêts à encadrer" loading="lazy"></div></figure>
   </div>
 </div></section>
 '''
@@ -1074,7 +1073,7 @@ hist_body = f'''<section class="section"><div class="p-w">
     ("frame", "Dorure à la feuille", "Cadres, miroirs et objets dorés selon les techniques traditionnelles."),
     ("bag", "Galerie d'art", "Une collection coup de cœur, encadrée et mise en lumière."),
 ], extra=" p-icos--4")}
-{strip(["assets/kathia-portrait.jpg", "assets/histoire-atelier-2.jpg", "assets/histoire-atelier-1.jpg"], 3, ["Kathia Neumann, à la boutique", "Cadres protégés, prêts pour la livraison", "Une œuvre encadrée sur mesure"], large=True)}
+{strip(["assets/kathia-portrait.jpg", "assets/histoire-atelier-2.jpg", "assets/histoire-atelier-1.jpg"], 3, ["Kathia Neumann et un grand format", "Cadres protégés, prêts pour la livraison", "Une œuvre encadrée sur mesure"], large=True)}
 <div class="hist-end">
   <p class="p-note">Un dessin de famille ou une commande institutionnelle : le même atelier, le même soin, en toute confidentialité.</p>
   {btn_orange("Prendre rendez-vous", "contact.html#rdv")}
@@ -1237,7 +1236,7 @@ INST_CASES = [
 institutions_body = f'''<section class="section"><div class="p-w">
 {content_hero("Institutions & entreprises", "Encadrement pour entreprises et institutions",
 "<p>Nous accompagnons entreprises, institutions, architectes d'intérieur, décorateurs, galeries et directions de communication dans leurs projets d'encadrement et de mise en valeur de leurs espaces.</p><p>De l'encadrement d'une œuvre unique à l'aménagement de séries ou de projets grand format, nous étudions chaque demande et proposons des solutions adaptées à l'esthétique du lieu, aux contraintes techniques et au budget. Nous pouvons également assurer la livraison et l'installation sur site, pour une prise en charge complète du projet.</p><p>Fort d'un savoir-faire transmis depuis 1972, Art'Cadres accompagne depuis de nombreuses années des acteurs de référence au Luxembourg, parmi lesquels Deloitte, Accor, SES et la Bibliothèque nationale du Luxembourg.</p>",
-"assets/histoire-atelier-2.jpg", "Commande institutionnelle · portraits officiels prêts à livrer", eager_img=True)}
+"assets/gf-deloitte-1.jpg", "Pose d'un grand format pour Deloitte", eager_img=True)}
 {logo_block(REF_LOGOS)}
 <h2 class="p-h2 reveal">Références nommées</h2>
 <p class="p-sub reveal">Six références que nous pouvons citer. Chacune a suivi le même chemin : un devis chiffré, une fabrication sur mesure, une pose sur site.</p>
@@ -1254,7 +1253,7 @@ institutions_body = f'''<section class="section"><div class="p-w">
 {icon_row([
     ("ruler", "1. Le brief", "Nous cadrons ensemble les volumes, les délais, le lieu de pose et votre charte graphique. Chaque échange reste confidentiel pour les sièges et les institutions."),
     ("doc", "2. Le devis", "Quantités, baguettes, verre, fonds et pose, chiffrés ligne par ligne. Un e-mail avec les cotes et le lieu suffit à ouvrir le dossier."),
-    ("frame", "3. La pose", "Sur site, dans un rayon d'environ 25 km autour de Luxembourg-Ville, plus loin pour les comptes suivis (Betzdorf, Metz)."),
+    ("frame", "3. La pose", "Sur site, dans un rayon d'environ 25 km autour de Luxembourg-Ville, plus loin pour les comptes suivis (Betzdorf par exemple)."),
 ])}
 {faq_section("Questions entreprises", [
     ("Facturez-vous les sociétés et les institutions ?",
@@ -1409,7 +1408,7 @@ galerie_body = f'''<section id="gal" class="section"><div class="p-w">
 <h2 class="p-h2 reveal">Expo-vente</h2>
 <p class="p-sub reveal">Peintures, œuvres sur papier et créations d'artisans d'art exposées à la boutique et proposées à la vente. Prix et disponibilité sur demande, la sélection change au fil des expositions.</p>
 {gal_grid(EXPO_ITEMS)}
-<div class="g-cta reveal">{btn_orange("Prendre rendez-vous", "contact.html#rdv")} {btn_plain("Une œuvre vous intéresse ?", "mailto:contact@artcadres.lu", arrow=False)}</div>
+<div class="g-cta reveal">{btn_orange("Prendre rendez-vous", "contact.html#rdv")} {btn_plain("Demander un prix", "mailto:contact@artcadres.lu", arrow=False)}</div>
 </div></section>'''
 
 # ================= CONTACT =================
@@ -1585,7 +1584,7 @@ GLOSS = [
     ("pH neutre / sans acide",
      "Qualité d'un carton qui ne dégage pas d'acide dans le temps. Un passe-partout bas de gamme jaunit et attaque le papier. Nous n'en posons pas sur une œuvre à conserver."),
     ("Baguette / moulure",
-     "Le profil du cadre, en bois, en aluminium ou en pâte. Nielsen propose quatre univers. L'atelier ajoute les moulures hors catalogue, y compris l'or."),
+     "Le profil du cadre, en bois, en aluminium ou en pâte. L'atelier ajoute les moulures hors catalogue, y compris l'or."),
     ("Dorure à la feuille",
      "Pose de feuille d'or (apprêts, bol, brunissoir). Ce n'est pas une peinture métallisée. Cadres, miroirs, consoles, statues."),
     ("Click & Collect",
@@ -1615,7 +1614,7 @@ FAQ_TIRAGE = [
 tirage_body = f'''<section class="section"><div class="p-w">
 {content_hero("Tirage photo", "Tirage et impression photo à Luxembourg",
 "<p>Vos photos, du petit au grand format, imprimées avec une qualité professionnelle.</p><p>Apportez vos fichiers sur clé USB, carte SD ou téléphone, ou envoyez-les par e-mail : nous imprimons, et nous pouvons encadrer le tirage dans la foulée.</p>",
-"assets/tirage-boutique.jpg", "Traceur Epson pour les tirages grand format", eager_img=True)}
+"assets/tirage-affiches.jpg", "Tirages photo et affiches prêts à encadrer", eager_img=True)}
 {icon_row([
     ("photo", "Petits formats", "Du 10 × 15 au 20 × 30 cm, sur papier photo glacé. Planches pêle-mêle et panoramiques possibles."),
     ("size", "Grands formats", "Du 15 × 20 au 90 × 120 cm sur traceur Epson, papier satiné 260 g. Dimensions ajustables sur demande."),
@@ -1754,7 +1753,7 @@ PAGES = [
 PAGES.extend([
     ("tirage-photo.html", "Tirage photo Luxembourg · Art'Cadres",
      "Tirage et impression photo à Luxembourg, du 10 × 15 au 90 × 120 cm : papier glacé, satiné Epson, Hahnemühle Baryta. Encadrement du tirage.",
-     tirage_body, "tirage-photo.html", SITE_URL + "/assets/tirage-boutique.jpg", TIRAGE_LD),
+     tirage_body, "tirage-photo.html", SITE_URL + "/assets/tirage-affiches.jpg", TIRAGE_LD),
     ("cimaises.html", "Cimaises et accrochage de tableaux Luxembourg · Art'Cadres",
      "Cimaises STAS au mur ou au plafond, éclairage intégré, pose à domicile à Luxembourg. Accrochez vos tableaux sans percer.",
      cimaises_body, "cimaises.html", SITE_URL + "/assets/cimaise-salon.jpg", CIMAISES_LD),
