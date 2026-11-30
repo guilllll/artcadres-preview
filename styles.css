@@ -962,3 +962,4 @@ img[src*="logo-ref"],img[src*="logos/"]{background:none!important;object-fit:con
 .rest-ba .rest-step{max-width:none!important;}
 .rest-ba .p-frame{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;}
 .rest-ba img{width:100%!important;height:100%!important;object-fit:contain!important;}
+.p-story figure img[src*="boutique-kathia"]{aspect-ratio:4/3;object-fit:cover;object-position:50% 45%;}

@@ -206,7 +206,7 @@ def schema_local():
         "alternateName": "Art'Cadres Encadrement",
         "description": "Encadreur d'art à Luxembourg : sur mesure, cadres Nielsen, dorure, restauration de tableaux et galerie. Un savoir-faire depuis 1972.",
         "url": SITE_URL + "/",
-        "image": SITE_URL + "/assets/ac-contact.jpg",
+        "image": SITE_URL + "/assets/boutique-kathia.jpg",
         "telephone": TEL_SCHEMA,
         "email": "contact@artcadres.lu",
         "foundingDate": "1972",
@@ -871,7 +871,7 @@ avis_cards = "".join(
 
 POLAROIDS = [
     ("assets/boutique-kathia.jpg", "Kathia Neumann dans la boutique Art'Cadres à Hollerich"),
-    ("assets/ac-contact.jpg", "Mur de baguettes de la boutique Art'Cadres, Hollerich"),
+    ("assets/boutique-salle.jpg", "La boutique Art'Cadres à Hollerich, échantillons Nielsen"),
     ("assets/histoire-atelier-1.jpg", "Œuvre encadrée sur chevalet"),
     ("assets/histoire-atelier-2.jpg", "Commande institutionnelle, avant la pose"),
     ("assets/ac-mesure-2.jpg", "Échantillons de moulures"),
@@ -1012,7 +1012,7 @@ deco_section = '''<section id="deco" class="section section--alt"><div class="p-
         <p>Du simple conseil déco à un projet plus complet, nous vous accompagnons dans la transformation de votre espace.</p>
       </div>
     </div>
-    <figure><div class="p-frame"><img src="assets/atelier-interieur.jpg" alt="Intérieur de la boutique Art'Cadres à Hollerich" loading="lazy"></div></figure>
+    <figure><div class="p-frame"><img src="assets/boutique-salle-2.jpg" alt="Intérieur de la boutique Art'Cadres à Hollerich" loading="lazy"></div></figure>
   </div>
 </div></section>
 '''
@@ -1036,7 +1036,7 @@ accueil_body = accueil_body.replace('<section id="real"', tirage_section + deco_
 
 # ================= NOTRE HISTOIRE =================
 hist_body = f'''<section class="section"><div class="p-w">
-{content_hero("Art'Cadres · Luxembourg", "Notre histoire", "<p>Une histoire de passion et de savoir-faire transmise depuis 1972.</p><p>Né à Metz en 1972, notre savoir-faire dans l'encadrement d'art s'est construit et transmis au fil des décennies. Depuis 2014, cette expérience se poursuit au Luxembourg avec Art'Cadres, un espace dédié à l'encadrement sur mesure, à la restauration, à la dorure et à la mise en valeur des œuvres.</p><p>Aujourd'hui, Art'Cadres évolue et s'ouvre également à l'art et aux métiers d'art, avec une sélection d'artistes et de créateurs présentée au sein de notre espace. Plus de 50 ans d'histoire, et toujours la même volonté : mettre en valeur, protéger et transmettre ce qui vous est précieux.</p>", "assets/accueil-showroom.jpg", "La boutique Art'Cadres à Hollerich, Luxembourg-Ville", eager_img=True, wide=True)}
+{content_hero("Art'Cadres · Luxembourg", "Notre histoire", "<p>Une histoire de passion et de savoir-faire transmise depuis 1972.</p><p>Né à Metz en 1972, notre savoir-faire dans l'encadrement d'art s'est construit et transmis au fil des décennies. Depuis 2014, cette expérience se poursuit au Luxembourg avec Art'Cadres, un espace dédié à l'encadrement sur mesure, à la restauration, à la dorure et à la mise en valeur des œuvres.</p><p>Aujourd'hui, Art'Cadres évolue et s'ouvre également à l'art et aux métiers d'art, avec une sélection d'artistes et de créateurs présentée au sein de notre espace. Plus de 50 ans d'histoire, et toujours la même volonté : mettre en valeur, protéger et transmettre ce qui vous est précieux.</p>", "assets/boutique-salle.jpg", "La boutique Art'Cadres à Hollerich, Luxembourg-Ville", eager_img=True, wide=True)}
 <div class="hist-stats reveal">
   <div><span class="hist-stats__n">1972</span><span class="hist-stats__l">Les débuts de l'atelier</span></div>
   <div><span class="hist-stats__n">50+</span><span class="hist-stats__l">ans d'histoire</span></div>
@@ -1108,7 +1108,7 @@ mesure_body = f'''<section class="section"><div class="p-w">
 <section class="section section--alt"><div class="p-w">
 <div class="p-story reveal">
   <div class="p-intro"><h2>La baguette</h2><div class="p-body"><p>Le cadre lui-même, choisi pour l'œuvre, le mur et votre budget. Des centaines d'échantillons à la boutique, dans tous les styles : bois naturel en massif ou en placage, couleurs vives ou pastel, lignes pures aux finitions métallisées, dorures et patines à l'ancienne.</p></div></div>
-  <figure><div class="p-frame"><img src="assets/ac-contact.jpg" alt="Mur de baguettes et moulures à la boutique" width="1200" height="900" loading="lazy"></div></figure>
+  <figure><div class="p-frame"><img src="assets/boutique-mur.jpg" alt="Mur de baguettes et moulures à la boutique" width="1200" height="465" loading="lazy"></div></figure>
 </div>
 <div class="p-story p-story--flip reveal">
   <div class="p-intro"><h2>Le passe-partout</h2><div class="p-body"><p>Le carton biseauté placé entre l'œuvre et le verre. Il donne de l'air au sujet et empêche le papier de toucher la vitre. Contrecollé pH neutre et sans acide, pour que l'œuvre traverse le temps sans jaunir.</p></div></div>
@@ -1128,7 +1128,7 @@ mesure_body = f'''<section class="section"><div class="p-w">
 <section class="section"><div class="p-w">
 <div class="p-story reveal">
   <div class="p-intro"><h2>Pour qui nous travaillons</h2><div class="p-body"><p>Professionnels, particuliers, architectes et décorateurs : le même atelier, avec le même soin. Nous avons encadré aussi bien des œuvres de famille que des pièces exposées au Centre Pompidou.</p><p>Le rendez-vous à la boutique sert à ça : sortir les échantillons, poser l'œuvre sur la table, parler de la lumière du lieu d'accrochage et du budget.</p></div></div>
-  <figure><div class="p-frame"><img src="assets/contact-boutique.jpg" alt="Kathia Neumann à la boutique Art'Cadres" width="1200" height="900" loading="lazy"></div></figure>
+  <figure><div class="p-frame"><img src="assets/boutique-kathia.jpg" alt="Kathia Neumann à la boutique Art'Cadres" width="1000" height="1250" loading="lazy"></div></figure>
 </div>
 <h3 class="p-objh reveal">Nous encadrons tout type d'objet</h3>
 <div class="p-objs reveal">{gf_objs_html}</div>
@@ -1782,7 +1782,7 @@ for entry in PAGES:
             json_ld = ""
     extra = ""
     if fname == "index.html":
-        extra = '<link rel="preload" as="image" href="assets/ac-contact.jpg">'
+        extra = '<link rel="preload" as="image" href="assets/boutique-kathia.jpg">'
     with open(os.path.join(OUT, fname), "w", encoding="utf-8") as f:
         f.write(page(title, desc, body, active, extra, og_image=og_image, json_ld=json_ld))
     print("écrit :", fname)
@@ -1793,7 +1793,7 @@ luxe_html = page(
     "Art'Cadres Luxembourg · Édition confidentielle",
     "Version sombre de présentation, réservée à un usage confidentiel.",
     accueil_body, "index.html",
-    '<link rel="preload" as="image" href="assets/ac-contact.jpg">',
+    '<link rel="preload" as="image" href="assets/boutique-kathia.jpg">',
     og_image=None, json_ld="", body_class="theme-dark", noindex=True,
 ).replace("assets/logo-artcadres-fonce.svg", "assets/logo-artcadres-blanc.svg")
 with open(os.path.join(OUT, "luxe.html"), "w", encoding="utf-8") as f:
