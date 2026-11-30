@@ -26,7 +26,7 @@ JS_VER = _asset_ver("script.js")
 # Canonical = repo d'origine (Pages). Ne PAS mettre artcadres.lu tant que le
 # WordPress y est encore live (sinon Google consoliderait vers l'ancien site).
 # Au cutover DNS : SITE_URL = "https://artcadres.lu" + 301 (voir SEO/REDIRECTIONS-301.md).
-SITE_URL = "https://jfeosjfosi.github.io/artcadres-luxembourg"
+SITE_URL = "https://guilllll.github.io/artcadres-preview"
 # Google Analytics 4 (même propriété que l'ancien artcadres.lu). Chargé uniquement après « Accepter ».
 GA4_ID = "G-TKPV3NNK46"
 SOCIAL = [

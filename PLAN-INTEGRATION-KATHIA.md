@@ -85,7 +85,7 @@ espace galerie murs blancs) → candidates pour **Espace d'exposition**, page **
 2. Serveur local + **screenshots desktop 1440 + mobile 390** de chaque page touchée → je compare moi-même.
 3. Correctifs jusqu'à ce que ce soit net (nav cliquable, 0 erreur JS, 0 overflow).
 4. `git add -u` (+ assets neufs explicites) · commit · `git push origin main` + `git push preview main`.
-5. Live : https://jfeosjfosi.github.io/artcadres-preview/
+5. Live : https://guilllll.github.io/artcadres-preview/
 
 ---
 

@@ -4,7 +4,7 @@ Site vitrine statique (HTML/CSS), sans dépendance Shopify.
 
 ## URL live (à utiliser)
 
-**https://jfeosjfosi.github.io/artcadres-preview/**
+**https://guilllll.github.io/artcadres-preview/**
 
 > Utilise **cette URL** (repo `artcadres-preview`). L’ancienne URL `artcadres-luxembourg` peut encore rediriger vers `artcadres.lu` dans ton navigateur à cause d’un **301 mis en cache** quand le domaine custom était actif.
 

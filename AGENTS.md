@@ -10,7 +10,7 @@ Skills installés dans `.claude/skills/` (AgriciDaniel/claude-seo). Pour Cursor,
 - Cible : encadreur d'art premium + B2B institutions (Luxembourg, Hollerich)
 - Différenciateurs : Maison Neumann depuis 1972, références Deloitte/Accor/SES/BNL/Cour grand-ducale, configurateur Nielsen, restauration agréée MH
 - Rapports : `artcadres-site/SEO-CONCURRENTS.md`, `artcadres-site/SEO-STRATEGIE.md`
-- Preview : https://jfeosjfosi.github.io/artcadres-preview/
+- Preview : https://guilllll.github.io/artcadres-preview/
 
 **Commandes utiles :**
 - `/seo audit` — audit technique + contenu sur le site preview

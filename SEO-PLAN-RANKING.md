@@ -2,7 +2,7 @@
 
 **Date :** 1er septembre 2026  
 **Outil :** claude-seo v2.2.5 (AgriciDaniel) — runtime isolé, Chromium OK  
-**URL auditée :** https://jfeosjfosi.github.io/artcadres-preview/  
+**URL auditée :** https://guilllll.github.io/artcadres-preview/  
 **Type détecté :** service local hybride (atelier Hollerich + pose sur site / Grande Région)  
 **Score santé SEO (0–100) :** **70**  
 **Objectif 90 jours :** Top 3 pack local + organique sur `encadreur luxembourg` et `encadrement luxembourg`, devant Création Plus et In Octavo, et rattrapage avis vs L'Éclat de Verre.
