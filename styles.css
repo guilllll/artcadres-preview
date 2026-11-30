@@ -940,3 +940,10 @@ img[src*="biblio-kathia"],img[src*="std-"],img[src*="ref-"]{object-fit:contain!i
 .gal-teaser__cap{font-size:14px;font-weight:600;line-height:1.35;}
 .gal-teaser__cell:hover .gal-teaser__img img{transform:none;}
 .gal-teaser__img{aspect-ratio:1/1;}
+/* Mobile final : boutons sur plusieurs lignes centrés, zones de tap 44px, pied tablette, vignette orpheline */
+.btn,.btn2{text-align:center;text-wrap:balance;}
+@media(max-width:479px){.btn,.btn2{height:auto;padding-top:10px;padding-bottom:10px;}}
+.nav-toggle{min-width:44px;min-height:44px;justify-content:center;align-items:center;}
+@media(max-width:1079px){.footer-legal a,.footer-legal__btn{display:inline-block;padding:13px 0;}}
+@media(min-width:600px) and (max-width:1079px){.footer-cols{grid-template-columns:1fr 1fr;}.footer-cols .footer-logo{grid-column:1/-1;}}
+@media(max-width:759px){.gal-teaser .gal-teaser__cell:nth-child(9):last-child{display:none;}}

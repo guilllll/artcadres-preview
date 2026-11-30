@@ -349,3 +349,23 @@
   if (v === "yes") { loadEmbeds(); loadGA(); }
   else if (!v && box) box.hidden = false;
 })();
+
+/* Ancres internes : charge d'abord les images au-dessus de la cible (lazy) puis défile, pour arriver au bon endroit */
+(function () {
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1); if (!id) return;
+    var t = document.getElementById(id); if (!t) return;
+    ev.preventDefault();
+    var imgs = [].slice.call(document.querySelectorAll("img")).filter(function (i) {
+      return i.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING && !i.complete;
+    });
+    imgs.forEach(function (i) { i.loading = "eager"; });
+    var wait = imgs.map(function (i) { return new Promise(function (r) { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }); });
+    Promise.race([Promise.all(wait), new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
+      t.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", "#" + id);
+    });
+  });
+})();
