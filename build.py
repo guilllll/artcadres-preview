@@ -814,7 +814,7 @@ GAL_TEASER = [
     ("assets/gal-06.jpg", "Aquarelle, cadre rose et passe-partout"), ("assets/gal-07.jpg", "Lithographie, cadre noir et passe-partout"),
     ("assets/gal-13.jpg", "Série photographique en grille"), ("assets/gal-14.jpg", "Portrait, cadre doré à l'ancienne"),
     ("assets/gal-18.jpg", "Paysage, cadre baroque"), ("assets/gal-21.jpg", "Photographie ancienne, cadre ovale doré"),
-    ("assets/real-01.jpg", "Illustration, caisse noire et passe-partout"),
+    ("assets/gal-15.jpg", "Tirage photo, passe-partout et verre True Color protection UV"),
 ]
 gal_teaser_html = "".join(
     f'<a class="gal-teaser__cell" href="notre-galerie.html#realisations"><span class="gal-teaser__img"><img src="{img}" alt="{e(cap)}" loading="lazy"></span><span class="gal-teaser__cap">{e(cap)}</span></a>'
@@ -1317,6 +1317,7 @@ REAL_ITEMS = [(f"assets/gal-{i:02d}.jpg", cap) for i, cap in [
     (19, "Souvenirs de voyage : batik, œuvre sur tissu"),
     (21, "Photographie ancienne · cadre ovale doré"),
     (22, "Sérigraphie limitée"),
+    (23, "Estampe · cadre noir et passe-partout"),
     (24, "Objets en volume · caisse"),
 ]] + [(f"assets/real-{i:02d}.jpg", cap) for i, cap in [
     (1, "Illustration · caisse noire et passe-partout"),
