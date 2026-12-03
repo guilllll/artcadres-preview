@@ -264,6 +264,19 @@
   }
 })();
 
+/* Avis : aperçu court, puis révélation des extraits supplémentaires */
+(function () {
+  var list = document.getElementById("avis-list");
+  var button = document.querySelector("[data-avis-toggle]");
+  if (!list || !button) return;
+  button.addEventListener("click", function () {
+    var expanded = list.classList.toggle("is-expanded");
+    list.classList.toggle("is-collapsed", !expanded);
+    button.setAttribute("aria-expanded", expanded ? "true" : "false");
+    button.textContent = expanded ? "Réduire les avis" : "Voir plus d'avis";
+  });
+})();
+
 /* Lightbox : cliquer une image de contenu pour l'agrandir (mobile-first) */
 (function () {
   var SEL = ".p-frame img, .g-frame img, .ref-showcase__frame img, .tech-card__img img, .inst-card__img img, .rest-ba img, .rest-steps img";

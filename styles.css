@@ -363,7 +363,12 @@ img[src*="biblio-kathia"]{object-fit:cover!important;object-position:50% 30%;}
 #avis .p-badge .v{font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.01em;}
 #avis .p-badge .s{color:var(--accent);font-size:15px;letter-spacing:.06em;}
 #avis .p-badge .m{color:var(--muted);font-size:var(--t-note);}
-#avis .p-avis{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-frame);overflow:hidden;}
+#avis .p-avis-wrap{position:relative;}
+#avis .p-avis{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-frame);overflow:hidden;position:relative;}
+#avis .p-avis.is-collapsed::after{content:"";position:absolute;z-index:2;right:0;bottom:0;left:0;height:34%;background:linear-gradient(to bottom,transparent,var(--bg) 88%);pointer-events:none;}
+#avis .p-avis.is-collapsed .avis-card--extra{display:none;}
+#avis .p-avis-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);margin-top:var(--s4);}
+#avis .avis-more{cursor:pointer;}
 #avis .p-card{background:var(--bg);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);}
 #avis .p-stars{color:var(--accent);letter-spacing:2px;font-size:15px;}
 #avis .p-avquote{font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink);margin:0;}
@@ -375,6 +380,7 @@ img[src*="biblio-kathia"]{object-fit:cover!important;object-position:50% 30%;}
 /* pas de case vide : la derniere carte occupe la place restante */
 @media(min-width:720px) and (max-width:1079px){#avis .p-card:last-child:nth-child(odd){grid-column:span 2;}}
 @media(min-width:1080px){#avis .p-card:last-child:nth-child(3n+2){grid-column:span 2;}}
+@media(max-width:559px){#avis .p-avis-actions{align-items:stretch;flex-direction:column;}#avis .p-avis-actions .btn2{text-align:center;}}
 
 /* --- Galerie (#gal) --- */
 #gal{background:var(--bg);}

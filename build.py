@@ -891,10 +891,10 @@ avis = [
     ("Catherine Christmann", "Google", "L'encadrement de notre lithographie est juste parfait. Votre savoir-faire a sublimé l'œuvre. Merci pour la qualité de votre travail et le soin apporté aux finitions."),
 ]
 avis_cards = "".join(
-    f'<div class="p-card"><div class="p-stars">★★★★★</div>'
+    f'<div class="p-card avis-card{" avis-card--extra" if i >= 3 else ""}"><div class="p-stars">★★★★★</div>'
     f'<p class="p-avquote">« {e(t)} »</p><div class="p-meta">'
     f'<span class="name">{e(n)}</span><span class="p-src">· {e(s)}</span></div></div>'
-    for n, s, t in avis)
+    for i, (n, s, t) in enumerate(avis))
 AVIS_GOOGLE_URL = "https://www.google.com/maps?cid=961735473174028194"
 
 POLAROIDS = [
@@ -1009,8 +1009,13 @@ accueil_body = f'''<section id="acc">
     <span class="m">Avis Google de Maison Neumann</span>
   </div>
 </div>
-<div class="p-avis reveal">{avis_cards}</div>
-<div class="p-cta reveal"><a class="btn2" href="{AVIS_GOOGLE_URL}" target="_blank" rel="noopener">Voir les avis Google de Maison Neumann</a></div>
+<div class="p-avis-wrap reveal">
+  <div id="avis-list" class="p-avis is-collapsed">{avis_cards}</div>
+  <div class="p-avis-actions">
+    <button class="btn2 avis-more" type="button" data-avis-toggle aria-expanded="false" aria-controls="avis-list">Voir plus d'avis</button>
+    <a class="btn2" href="{AVIS_GOOGLE_URL}" target="_blank" rel="noopener">Voir tous les avis sur Google</a>
+  </div>
+</div>
 </div></section>'''
 
 # ---- Impression photo · Décoration · Espace d'exposition (nouvelles sections accueil) ----
