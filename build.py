@@ -126,7 +126,7 @@ def header(active):
         links += f'<a href="{href}"{cur}><span>{e(label)}</span></a>'
     cur = ' aria-current="page"' if NAV_CTA[1] == active else ""
     links += f'<a class="cta" href="{NAV_CTA[1]}"{cur}><span>{e(NAV_CTA[0])}</span></a>'
-    return f'''<div class="announce"><a href="contact.html#rdv">Votre artisan encadreur vous accueille sur rendez-vous.</a></div>
+    return f'''<div class="announce"><a href="contact.html#rdv">Votre artisan encadreur vous accueille avec ou sans rendez-vous.</a></div>
 <header class="site-header">
   <div class="bar">
     <a class="logo" href="index.html"><img src="assets/logo-artcadres-fonce.svg" alt="Art'Cadres Luxembourg"></a>
@@ -628,6 +628,33 @@ def rest_gallery():
     )
 
 
+def client_restoration_gallery():
+    """Photos et vidéo reçues pour illustrer une intervention de restauration."""
+    items = [
+        ("assets/rest-client-01.jpg", "Vue du revers : châssis et reprises de conservation."),
+        ("assets/rest-client-02.jpg", "Détail d'une toile déchirée avant intervention."),
+        ("assets/rest-client-03.jpg", "Peinture ancienne : déchirures, lacunes et soulèvements."),
+        ("assets/rest-client-04.jpg", "Détail du revers et des renforts de la toile."),
+    ]
+    cells = "".join(
+        f'<figure class="rest-client-card reveal"><div class="p-frame">'
+        f'<img src="{src}" alt="{e(cap)}" loading="lazy"></div>'
+        f'<figcaption class="p-cap p-cap--lg">{e(cap)}</figcaption></figure>'
+        for src, cap in items)
+    return (
+        '<section class="rest-client-gallery" aria-labelledby="rest-client-title">'
+        '<span class="p-eyebrow">Étude de cas</span>'
+        '<h2 id="rest-client-title" class="p-h2">Une restauration, en détail</h2>'
+        '<p class="p-sub">Quelques vues d’une intervention : déchirures, pertes de matière, revers de la toile et gestes de consolidation.</p>'
+        f'<div class="rest-client-grid">{cells}</div>'
+        '<figure class="rest-client-video reveal"><div class="p-frame">'
+        '<video controls playsinline preload="metadata" poster="assets/rest-client-03.jpg" aria-label="Vidéo d’une intervention de restauration sur une toile">'
+        '<source src="assets/rest-client-video.mp4" type="video/mp4">'
+        '</video></div><figcaption class="p-cap p-cap--lg">Vidéo d’une intervention de restauration sur une toile.</figcaption></figure>'
+        '</section>'
+    )
+
+
 def content_hero(eyebrow, heading, lead_html, image, caption, solo=False, eager_img=False, wide=False):
     if solo:
         fig = ""
@@ -826,7 +853,7 @@ FAQ_HOME = [
     ("Quel est le délai ?",
      "Un cadre standard Nielsen se retire souvent en Click & Collect, selon les stocks disponibles à la boutique. Un encadrement sur mesure prend en général quelques jours : le temps de commander la baguette, de couper les cartons et de monter le verre. Les montages muséaux, les objets et les très grands formats demandent davantage de préparation. Une restauration de tableau suit un planning propre, convenu après diagnostic, car le séchage des vernis et des apprêts ne se précipite pas. Pour une commande institutionnelle (portraits officiels, série d'hôtel, panneaux Deloitte), nous verrouillons les dates de pose avec vous dès le devis."),
     ("Faut-il prendre rendez-vous ?",
-     "Oui. Nous vous accueillons sur rendez-vous, du mercredi au samedi de 10 h à 18 h, au 2 bis rue de la toison d'or à Hollerich (L-2342 Luxembourg). Le rendez-vous permet de sortir les échantillons, de regarder l'œuvre à la lumière et de parler budget sans file d'attente. Appelez le +352 27 84 94 88 ou écrivez à contact@artcadres.lu : nous répondons sous 48 h ouvrées. Indiquez si possible le format, le type de pièce (papier, toile, objet, restauration) et si vous souhaitez un Click & Collect Nielsen ou un montage artisanal. Parking à 50 m de la boutique."),
+     "Le rendez-vous est conseillé pour votre confort, mais il n'est pas obligatoire. Nous vous accueillons du mercredi au samedi de 10 h à 18 h, au 2 bis rue de la toison d'or à Hollerich (L-2342 Luxembourg). Il permet de sortir les échantillons, de regarder l'œuvre à la lumière et de parler budget sans file d'attente. Appelez le +352 27 84 94 88 ou écrivez à contact@artcadres.lu : nous répondons sous 48 h ouvrées. Indiquez si possible le format, le type de pièce (papier, toile, objet, restauration) et si vous souhaitez un Click & Collect Nielsen ou un montage artisanal. Parking à 50 m de la boutique."),
     ("Vous déplacez-vous à domicile ?",
      "Oui. Kathia se déplace à domicile pour vous conseiller et pour installer vos œuvres : choix de l'encadrement face au mur, à la lumière réelle de la pièce, accrochage des cadres, pose de cimaises, mise en place d'un grand format. Indiquez-nous l'adresse et ce que vous souhaitez faire lors de la prise de rendez-vous. Le déplacement se fait sur rendez-vous, dans un rayon d'environ 25 km autour de Luxembourg-Ville, plus loin sur demande."),
     ("Puis-je composer mon cadre en ligne sans venir ?",
@@ -842,7 +869,7 @@ FAQ_HOME = [
     ("Établissez-vous des factures pour les entreprises ?",
      "Oui. Devis, facture et pose sur site pour les directions communication, architectes d'intérieur, hôtels et collections d'entreprise. Confidentialité et planning adaptés aux institutions (sièges, halls, bibliothèques). Nous travaillons déjà avec Deloitte, Accor (ibis Styles, Mercure, MGallery), SES à Betzdorf et la Bibliothèque nationale du Luxembourg. Un e-mail avec les cotes, le lieu de pose et le volume suffit à ouvrir le dossier. Paiement et mentions légales : voir nos CGV. Page dédiée : institutions et entreprises."),
     ("Où se trouve la boutique ?",
-     "Art'Cadres est à Hollerich, Luxembourg-Ville : 2 bis rue de la toison d'or, L-2342. Tél. +352 27 84 94 88. E-mail contact@artcadres.lu. Horaires : du mercredi au samedi, 10 h à 18 h, sur rendez-vous. Un savoir-faire d'encadrement né en 1972, repris par Kathia Neumann en 1996. Pose des grands formats dans un rayon d'environ 25 km (Howald, Kirchberg, et au-delà pour les comptes suivis). À la boutique : conseil en encadrement, restauration et dorure, et une galerie. Parking à 50 m. Plan Google Maps sur la page Contact."),
+     "Art'Cadres est à Hollerich, Luxembourg-Ville : 2 bis rue de la toison d'or, L-2342. Tél. +352 27 84 94 88. E-mail contact@artcadres.lu. Horaires : du mercredi au samedi, 10 h à 18 h, avec ou sans rendez-vous. Un savoir-faire d'encadrement né en 1972, repris par Kathia Neumann en 1996. Pose des grands formats dans un rayon d'environ 25 km (Howald, Kirchberg, et au-delà pour les comptes suivis). À la boutique : conseil en encadrement, restauration et dorure, et une galerie. Parking à 50 m. Plan Google Maps sur la page Contact."),
 ]
 faq_html = faq_markup(FAQ_HOME)
 
@@ -868,6 +895,7 @@ avis_cards = "".join(
     f'<p class="p-avquote">« {e(t)} »</p><div class="p-meta">'
     f'<span class="name">{e(n)}</span><span class="p-src">· {e(s)}</span></div></div>'
     for n, s, t in avis)
+AVIS_GOOGLE_URL = "https://www.google.com/maps?cid=961735473174028194"
 
 POLAROIDS = [
     ("assets/boutique-kathia.jpg", "Kathia Neumann dans la boutique Art'Cadres à Hollerich"),
@@ -884,7 +912,7 @@ accueil_body = f'''<section id="acc">
     <a class="p-gtrust" href="#avis">
       <span class="p-gtrust__stars" aria-hidden="true">★★★★★</span>
       <strong>4,7/5</strong>
-      <span>12 avis Google</span>
+      <span>Avis Google</span>
     </a>
     </div>
     <h1 class="p-h1">Encadreur d'art à Luxembourg</h1>
@@ -960,7 +988,7 @@ accueil_body = f'''<section id="acc">
   </div>
   <aside class="faq-aside">
     <h3>Art'Cadres Luxembourg</h3>
-    <p class="faq-aside__lead">Nous vous accueillons sur rendez-vous, du mercredi au samedi, et nous nous déplaçons à domicile.</p>
+    <p class="faq-aside__lead">Nous vous accueillons avec ou sans rendez-vous, du mercredi au samedi, et nous nous déplaçons à domicile.</p>
     <dl class="faq-aside__dl">
       <div><dt>Téléphone</dt><dd><a href="tel:+35227849488">+352 27 84 94 88</a></dd></div>
       <div><dt>E-mail</dt><dd><a href="mailto:contact@artcadres.lu">contact@artcadres.lu</a></dd></div>
@@ -978,10 +1006,11 @@ accueil_body = f'''<section id="acc">
 <div class="p-badges reveal">
   <div class="p-badge">
     <span class="v">4,7/5</span><span class="s">★★★★★</span>
-    <span class="m">12 avis Google</span>
+    <span class="m">Avis Google de Maison Neumann</span>
   </div>
 </div>
 <div class="p-avis reveal">{avis_cards}</div>
+<div class="p-cta reveal"><a class="btn2" href="{AVIS_GOOGLE_URL}" target="_blank" rel="noopener">Voir les avis Google de Maison Neumann</a></div>
 </div></section>'''
 
 # ---- Impression photo · Décoration · Espace d'exposition (nouvelles sections accueil) ----
@@ -1190,6 +1219,7 @@ dorures_body = f'''<section id="dor" class="section"><div class="p-w">
 {content_hero("Dorure & restauration", "Restauration de tableaux au Luxembourg", "<p>Préserver une œuvre, c'est aussi préserver son histoire.</p><p>Avec le temps, vernis jaunis, poussières, salissures, déchirures ou autres altérations peuvent modifier l'aspect d'un tableau et fragiliser sa conservation. Chez Art'Cadres Luxembourg, chaque œuvre fait l'objet d'un examen attentif avant toute intervention, afin de déterminer les soins les plus adaptés à son état et à sa nature.</p><p>Nettoyage, restauration, conservation ou dorure, nous vous accompagnons avec une priorité : respecter l'œuvre, son histoire et son intégrité.</p>", "assets/rest-apres.jpg", "Dorure d'un cadre à la feuille", eager_img=True)}
 {icon_row([("shield", "Diagnostic sur place", "Nous étudions chaque œuvre avant toute intervention."), ("photo", "Restauration de tableaux", "Nettoyage, consolidation et harmonisation, dans le respect de la matière."), ("frame", "Dorure à la feuille", "Cadres, miroirs et objets dorés selon les techniques traditionnelles.")])}
 {rest_gallery()}
+{client_restoration_gallery()}
 </div></section>
 <section class="section section--alt"><div class="p-w">
 {content_story("Le diagnostic, avant le geste", [
@@ -1427,7 +1457,7 @@ contact_body = f'''<section id="contact" class="section"><div class="p-w">
       <div class="c-row"><p class="c-lab">À domicile</p><div class="c-val"><p>Conseil et installation chez vous, sur rendez-vous</p></div></div>
     </div>
     <div class="c-book">{btn_orange("Réserver un rendez-vous" if CAL_LINK else "Prendre rendez-vous", "#rdv")} {btn_plain("Écrire un e-mail", "mailto:contact@artcadres.lu", arrow=False)}</div>
-    <div class="c-note"><p>Nous répondons sous 48 h ouvrées. Pour un rendez-vous, appelez-nous ou écrivez-nous. Merci d'indiquer le format de l'œuvre si vous le connaissez déjà, ainsi que s'il s'agit d'un encadrement, d'une restauration ou d'un projet d'entreprise.</p></div>
+    <div class="c-note"><p>Nous répondons sous 48 h ouvrées. Le rendez-vous est conseillé pour votre confort, mais il n'est pas obligatoire. Appelez-nous ou écrivez-nous. Merci d'indiquer le format de l'œuvre si vous le connaissez déjà, ainsi que s'il s'agit d'un encadrement, d'une restauration ou d'un projet d'entreprise.</p></div>
   </div>
   <aside class="c-kathia">
     <figure>

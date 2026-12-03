@@ -973,3 +973,16 @@ img[src*="logo-ref"],img[src*="logos/"]{background:none!important;object-fit:con
 .p-hero > :has(img[src*="tirage-affiches"]){max-width:calc(480px + 2 * var(--s2) + 2px);justify-self:end;width:100%;}
 .partner-card__logo[src*="nielsen"]{width:130px!important;height:auto!important;max-height:none!important;}
 #tirage figure:has(img[src*="tirage-affiches"]){max-width:calc(480px + 2 * var(--s2) + 2px);justify-self:end;width:100%;}
+
+/* Étude de cas restauration : galerie reçue par Kathia, sous le comparatif existant */
+.rest-client-gallery{margin-top:var(--space-block);padding-top:var(--space-block);border-top:1px solid var(--line);}
+.rest-client-gallery .p-sub{max-width:62ch;}
+.rest-client-grid{display:grid;grid-template-columns:1fr;gap:var(--s4);margin-top:var(--s5);}
+.rest-client-card{margin:0;}
+.rest-client-card .p-frame{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--mat);padding:var(--s2);}
+.rest-client-card img{display:block;width:100%;height:100%;object-fit:contain;}
+.rest-client-video{margin:var(--s6) 0 0;max-width:760px;}
+.rest-client-video .p-frame{background:#161210;padding:var(--s2);}
+.rest-client-video video{display:block;width:100%;height:auto;max-height:680px;background:#161210;}
+@media(min-width:700px){.rest-client-grid{grid-template-columns:repeat(2,1fr);gap:var(--s5);}}
+@media(min-width:1040px){.rest-client-grid{grid-template-columns:repeat(4,1fr);gap:var(--s4);}}
