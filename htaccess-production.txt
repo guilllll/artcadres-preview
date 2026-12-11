@@ -1,0 +1,52 @@
+# .htaccess de production pour artcadres.lu (o2switch). À déposer dans public_html sous le nom ".htaccess".
+# Remplace htaccess-cutover.txt : RedirectMatch ancré (^...$) pour que /nos-services/ n'avale pas ses sous-pages.
+
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+# Toujours https://artcadres.lu (redirige http, www. et artcadres.com)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^artcadres\.lu$ [NC]
+RewriteRule ^ https://artcadres.lu%{REQUEST_URI} [L,R=301]
+
+# Anciennes pages WordPress -> nouvelles pages (301, garde le référencement)
+RedirectMatch 301 ^/nos-services/encadrement-sur-mesure/?$ /encadrement-sur-mesure.html
+RedirectMatch 301 ^/nos-services/encadrement-standard/?$ /encadrement-standard.html
+RedirectMatch 301 ^/nos-services/restauration-de-tableaux-dorures/?$ /dorures-restauration.html
+RedirectMatch 301 ^/nos-services/prendre-un-rendez-vous/?$ /contact.html
+RedirectMatch 301 ^/nos-services/cours-de-peinture-dessin/?$ /contact.html
+RedirectMatch 301 ^/nos-services/?$ /
+RedirectMatch 301 ^/contact/?$ /contact.html
+RedirectMatch 301 ^/notre-galerie/?$ /notre-galerie.html
+RedirectMatch 301 ^/notre-histoire/?$ /notre-histoire.html
+RedirectMatch 301 ^/partenaires/?$ /notre-histoire.html
+RedirectMatch 301 ^/presse/?$ /notre-histoire.html
+RedirectMatch 301 ^/nous-rejoindre/?$ /contact.html
+RedirectMatch 301 ^/mentions-legales/?$ /mentions-legales.html
+RedirectMatch 301 ^/conditions-generales-de-vente/?$ /conditions-generales-de-vente.html
+RedirectMatch 301 ^/retour-et-remboursement/?$ /conditions-generales-de-vente.html
+RedirectMatch 301 ^/politique-de-confidentialite/?$ /politique-de-confidentialite.html
+RedirectMatch 301 ^/politique-des-cookies/?$ /politique-des-cookies.html
+RedirectMatch 301 ^/boutique/catalogue-dimages/?.*$ /notre-galerie.html
+RedirectMatch 301 ^/(boutique|commande|panier|wishlist|liste-de-souhaits|mon-compte)(/.*)?$ /configurateur.html
+RedirectMatch 301 ^/(blog|category|author|maintenance)(/.*)?$ /
+RedirectMatch 301 ^/20[0-9][0-9]/.*$ /
+RedirectMatch 301 ^/(sitemap_index|page-sitemap|post-sitemap|category-sitemap|author-sitemap)\.xml$ /sitemap.xml
+RedirectMatch 301 ^/wp-(admin|login\.php|content|includes)(/.*)?$ /
+
+# Cache navigateur (images, CSS, JS versionnés)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
+</IfModule>

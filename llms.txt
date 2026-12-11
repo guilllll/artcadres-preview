@@ -2,19 +2,19 @@
 > Encadreur d'art à Luxembourg (Hollerich). Un savoir-faire depuis 1972.
 
 ## Pages principales
-- https://guilllll.github.io/artcadres-preview/ : Encadreur d'art, institutions, grands formats
-- https://guilllll.github.io/artcadres-preview/institutions-entreprises.html : B2B Deloitte, Accor, SES, BNL
-- https://guilllll.github.io/artcadres-preview/encadrement-sur-mesure.html : Sur mesure artisanal
-- https://guilllll.github.io/artcadres-preview/encadrement-standard.html : Cadres Nielsen
-- https://guilllll.github.io/artcadres-preview/dorures-restauration.html : restauration & dorure de tableaux
-- https://guilllll.github.io/artcadres-preview/encadrement-grand-format.html : Grands formats et pose sur site
-- https://guilllll.github.io/artcadres-preview/glossaire-encadrement.html : Lexique (passe-partout, Marie-Louise, verre musée)
-- https://guilllll.github.io/artcadres-preview/notre-galerie.html : Galerie et réalisations
-- https://guilllll.github.io/artcadres-preview/notre-histoire.html : savoir-faire depuis 1972, partenaires Larson-Juhl, Nielsen, Cinabre Gallery
-- https://guilllll.github.io/artcadres-preview/tirage-photo.html : Tirage et impression photo
-- https://guilllll.github.io/artcadres-preview/cimaises.html : Cimaises et accrochage, pose à domicile
-- https://guilllll.github.io/artcadres-preview/configurateur.html : Devis en ligne Nielsen
-- https://guilllll.github.io/artcadres-preview/contact.html : Rendez-vous, boutique à Hollerich (parking à 50 m), conseil à domicile
+- https://artcadres.lu/ : Encadreur d'art, institutions, grands formats
+- https://artcadres.lu/institutions-entreprises.html : B2B Deloitte, Accor, SES, BNL
+- https://artcadres.lu/encadrement-sur-mesure.html : Sur mesure artisanal
+- https://artcadres.lu/encadrement-standard.html : Cadres Nielsen
+- https://artcadres.lu/dorures-restauration.html : restauration & dorure de tableaux
+- https://artcadres.lu/encadrement-grand-format.html : Grands formats et pose sur site
+- https://artcadres.lu/glossaire-encadrement.html : Lexique (passe-partout, Marie-Louise, verre musée)
+- https://artcadres.lu/notre-galerie.html : Galerie et réalisations
+- https://artcadres.lu/notre-histoire.html : savoir-faire depuis 1972, partenaires Larson-Juhl, Nielsen, Cinabre Gallery
+- https://artcadres.lu/tirage-photo.html : Tirage et impression photo
+- https://artcadres.lu/cimaises.html : Cimaises et accrochage, pose à domicile
+- https://artcadres.lu/configurateur.html : Devis en ligne Nielsen
+- https://artcadres.lu/contact.html : Rendez-vous, boutique à Hollerich (parking à 50 m), conseil à domicile
 
 ## Contact
 contact@artcadres.lu · +352 27 84 94 88

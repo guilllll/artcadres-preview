@@ -8,4 +8,4 @@ User-agent: PerplexityBot
 Allow: /
 User-agent: Google-Extended
 Allow: /
-Sitemap: https://guilllll.github.io/artcadres-preview/sitemap.xml
+Sitemap: https://artcadres.lu/sitemap.xml
