@@ -220,8 +220,8 @@ def schema_local():
             "postalCode": "L-2342",
             "addressCountry": "LU",
         },
-        "geo": {"@type": "GeoCoordinates", "latitude": 49.5974, "longitude": 6.1183},
-        "hasMap": "https://www.google.com/maps?cid=961735473174028194",
+        "geo": {"@type": "GeoCoordinates", "latitude": 49.6022756, "longitude": 6.1159333},
+        "hasMap": "https://www.google.com/maps?cid=15387767570784451116",
         "openingHoursSpecification": [{
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"],
@@ -895,7 +895,7 @@ avis_cards = "".join(
     f'<p class="p-avquote">« {e(t)} »</p><div class="p-meta">'
     f'<span class="name">{e(n)}</span><span class="p-src">· {e(s)}</span></div></div>'
     for i, (n, s, t) in enumerate(avis))
-AVIS_GOOGLE_URL = "https://www.google.com/maps?cid=961735473174028194"
+AVIS_GOOGLE_URL = "https://www.google.com/maps?cid=15387767570784451116"
 
 POLAROIDS = [
     ("assets/boutique-kathia.jpg", "Kathia Neumann dans la boutique Art'Cadres à Hollerich"),
@@ -911,8 +911,8 @@ accueil_body = f'''<section id="acc">
     <div class="p-gtrusts">
     <a class="p-gtrust" href="#avis">
       <span class="p-gtrust__stars" aria-hidden="true">★★★★★</span>
-      <strong>4,7/5</strong>
-      <span>Avis Google</span>
+      <strong>4,8/5</strong>
+      <span>22 avis Google</span>
     </a>
     </div>
     <h1 class="p-h1">Encadreur d'art à Luxembourg</h1>
@@ -1005,8 +1005,8 @@ accueil_body = f'''<section id="acc">
 <h2 class="p-h2 reveal">Ils nous ont fait confiance, ils en parlent</h2>
 <div class="p-badges reveal">
   <div class="p-badge">
-    <span class="v">4,7/5</span><span class="s">★★★★★</span>
-    <span class="m">Avis Google de Maison Neumann</span>
+    <span class="v">4,8/5</span><span class="s">★★★★★</span>
+    <span class="m">22 avis Google</span>
   </div>
 </div>
 <div class="p-avis-wrap reveal">
@@ -1075,7 +1075,7 @@ hist_body = f'''<section class="section"><div class="p-w">
   <div><span class="hist-stats__n">1972</span><span class="hist-stats__l">Les débuts de l'atelier</span></div>
   <div><span class="hist-stats__n">50+</span><span class="hist-stats__l">ans d'histoire</span></div>
   <div><span class="hist-stats__n">25 km</span><span class="hist-stats__l">conseil et pose à domicile autour de Luxembourg-Ville</span></div>
-  <div><span class="hist-stats__n">4,7</span><span class="hist-stats__l">avis Google Luxembourg</span></div>
+  <div><span class="hist-stats__n">4,8</span><span class="hist-stats__l">avis Google Luxembourg</span></div>
 </div>
 {content_story("De Metz à Luxembourg", [
     "L'aventure débute à Metz en 1972, avec la création de l'atelier familial d'encadrement.",
@@ -1482,7 +1482,7 @@ contact_body = f'''<section id="contact" class="section"><div class="p-w">
   <p>La boutique est à Hollerich : 2 bis rue de la toison d'or, L-2342. Parking à 50 m. Rendez-vous du mercredi au samedi, 10 h à 18 h. Conseil et installation à domicile, pose des grands formats dans un rayon d'environ 25 km.</p>
 </div>
 <div class="c-map reveal">
-  <iframe title="Carte Art'Cadres Luxembourg, Hollerich" data-consent-src="https://maps.google.com/maps?q=2+bis+rue+de+la+toison+d%27or,+L-2342+Luxembourg&amp;hl=fr&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <iframe title="Carte Art'Cadres Luxembourg, Hollerich" data-consent-src="https://maps.google.com/maps?cid=15387767570784451116&amp;hl=fr&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
   <div class="c-map__gate"><p>La carte Google Maps dépose des cookies.</p><button type="button" class="btn2" data-consent-one>Afficher la carte</button></div>
 </div>
 </div></section>'''
