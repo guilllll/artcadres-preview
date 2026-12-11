@@ -6,9 +6,9 @@ Options -Indexes
 ErrorDocument 404 /404.html
 
 RewriteEngine On
-# Toujours en HTTPS, sans www
+# Toujours https://artcadres.lu (redirige http, www. et artcadres.com)
 RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{HTTP_HOST} !^artcadres\.lu$ [NC]
 RewriteRule ^ https://artcadres.lu%{REQUEST_URI} [L,R=301]
 
 # Anciennes pages WordPress -> nouvelles pages (301, garde le référencement)
