@@ -184,7 +184,11 @@
         var p0 = POSES[0];
         // Fondu enchaîné : la carte de devant se dissout SUR PLACE (léger lift, aucun déplacement
         // latéral), puis réapparaît tout au fond en fondu. Aucune carte ne traverse le dessus d'une autre.
-        var liftT = tf(p0.x * W + fanShift(), (p0.y - 0.05) * H, p0.r - 3, 1.03);
+        // Mobile : la carte sort sur le côté (jamais vers le haut, où se trouve le texte).
+        var isMobile = window.matchMedia("(max-width: 959px)").matches;
+        var liftT = isMobile
+          ? tf(p0.x * W + fanShift() - 0.22 * W, p0.y * H, p0.r - 8, 1.0)
+          : tf(p0.x * W + fanShift(), (p0.y - 0.05) * H, p0.r - 3, 1.03);
         front.style.zIndex = "20";
         var fAnim = front.animate([
           { transform: poseAt(0), opacity: 1, offset: 0 },
@@ -380,5 +384,40 @@
       t.scrollIntoView({ behavior: "smooth", block: "start" });
       history.replaceState(null, "", "#" + id);
     });
+  });
+})();
+
+/* Téléphone / e-mail : sur ordinateur, tel: ne fait rien et mailto: dépend d'une messagerie installée.
+   On copie donc toujours le numéro ou l'adresse et on l'affiche dans un message de confirmation. */
+(function () {
+  var touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  var toast;
+  function show(msg) {
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.className = "ac-toast"; toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg; toast.classList.add("is-on");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { toast.classList.remove("is-on"); }, 4000);
+  }
+  function copy(txt) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).catch(function () {});
+    var t = document.createElement("textarea"); t.value = txt; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove();
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    var href = a.getAttribute("href");
+    if (href.indexOf("tel:") === 0) {
+      if (touch) return; // téléphone : l'appel se lance normalement
+      ev.preventDefault();
+      var num = "+352 27 84 94 88";
+      copy(num); show("Numéro copié : " + num + ". Appelez-nous du mercredi au samedi, 10 h à 18 h.");
+    } else {
+      var mail = href.replace("mailto:", "").split("?")[0];
+      copy(mail); show("Adresse copiée : " + mail + ". Votre messagerie s'ouvre si elle est configurée.");
+    }
   });
 })();
