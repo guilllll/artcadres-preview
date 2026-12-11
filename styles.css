@@ -992,3 +992,26 @@ img[src*="logo-ref"],img[src*="logos/"]{background:none!important;object-fit:con
 .rest-client-video video{display:block;width:100%;height:auto;max-height:680px;background:#161210;}
 @media(min-width:700px){.rest-client-grid{grid-template-columns:repeat(2,1fr);gap:var(--s5);}}
 @media(min-width:1040px){.rest-client-grid{grid-template-columns:repeat(4,1fr);gap:var(--s4);}}
+/* Message de confirmation (copie téléphone / e-mail) */
+.ac-toast{position:fixed;left:50%;bottom:var(--s5);transform:translate(-50%,20px);z-index:3100;max-width:min(92vw,520px);padding:var(--s3) var(--s4);background:var(--ink);color:#fff;border-radius:var(--r-frame);box-shadow:var(--shadow);font-size:15px;line-height:1.45;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s var(--ease);}
+.ac-toast.is-on{opacity:1;transform:translate(-50%,0);}
+/* Footer : logo aligné sur le texte, liens légaux propres sur mobile */
+.footer-logo img{margin-left:-6px;}
+@media(max-width:759px){.footer-legal{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 var(--s4);}}
+@media(max-width:379px){.footer-legal{grid-template-columns:repeat(2,auto);}}
+
+/* Hero accueil mobile : avis, titre, 1er paragraphe, photos, rendez-vous, puis la suite du texte */
+@media(max-width:959px){
+  #acc .p-hero-home{display:flex;flex-direction:column;align-items:stretch;gap:0;}
+  #acc .p-hw,#acc .p-hw .p-lead{display:contents;}
+  #acc .p-gtrusts{order:1;margin:0 0 var(--s3);}
+  #acc .p-hw .p-h1{order:2;font-size:clamp(30px,8.4vw,40px);margin:0 0 var(--s3);}
+  #acc .p-hw .p-lead p{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 var(--s3);max-width:none;}
+  #acc .p-hw .p-lead p:nth-child(1){order:3;margin-bottom:var(--s4);}
+  #acc .polaroids{order:4;margin:0 auto var(--s4);}
+  #acc .p-btns{order:5;margin:0 0 var(--s5);}
+  #acc .p-hw .p-lead p:nth-child(2){order:6;}
+  #acc .p-hw .p-lead p:nth-child(3){order:7;margin-bottom:0;}
+}
+@media(max-width:959px){#acc .polaroids{margin-top:var(--s3);}}
+@media(max-width:959px){#acc .p-hero-home{padding-top:var(--s4);}}
